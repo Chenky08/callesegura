@@ -1,0 +1,175 @@
+{
+ "fecha": "2026-11-30T02:30:51.751Z",
+ "url": "https://chenky08.github.io/callesegura/",
+ "version_axe": "4.10.2",
+ "resultados": [
+  {
+   "vista": "Inicio",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 23,
+   "incompletas": 0
+  },
+  {
+   "vista": "Mapa",
+   "dispositivo": "escritorio",
+   "violaciones": [
+    {
+     "id": "target-size",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": ".marcador.leaflet-marker-icon.leaflet-interactive:nth-child(3)"
+    }
+   ],
+   "aprobadas": 30,
+   "incompletas": 2
+  },
+  {
+   "vista": "Detalle",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 27,
+   "incompletas": 1
+  },
+  {
+   "vista": "Reportar",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 29,
+   "incompletas": 1
+  },
+  {
+   "vista": "Reportar con errores",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 29,
+   "incompletas": 1
+  },
+  {
+   "vista": "Rutas",
+   "dispositivo": "escritorio",
+   "violaciones": [
+    {
+     "id": "target-size",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": ".marcador.leaflet-marker-icon.leaflet-interactive:nth-child(2)"
+    }
+   ],
+   "aprobadas": 29,
+   "incompletas": 1
+  },
+  {
+   "vista": "Mis reportes",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 27,
+   "incompletas": 0
+  },
+  {
+   "vista": "Panel",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 23,
+   "incompletas": 0
+  },
+  {
+   "vista": "Gestión",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 27,
+   "incompletas": 1
+  },
+  {
+   "vista": "Relevo",
+   "dispositivo": "escritorio",
+   "violaciones": [],
+   "aprobadas": 25,
+   "incompletas": 1
+  },
+  {
+   "vista": "Inicio",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 23,
+   "incompletas": 0
+  },
+  {
+   "vista": "Mapa",
+   "dispositivo": "movil",
+   "violaciones": [
+    {
+     "id": "target-size",
+     "impacto": "serious",
+     "nodos": 2,
+     "ejemplo": ".marcador.leaflet-marker-icon.leaflet-interactive:nth-child(3)"
+    }
+   ],
+   "aprobadas": 29,
+   "incompletas": 2
+  },
+  {
+   "vista": "Detalle",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 27,
+   "incompletas": 1
+  },
+  {
+   "vista": "Reportar",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 29,
+   "incompletas": 1
+  },
+  {
+   "vista": "Reportar con errores",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 29,
+   "incompletas": 1
+  },
+  {
+   "vista": "Rutas",
+   "dispositivo": "movil",
+   "violaciones": [
+    {
+     "id": "target-size",
+     "impacto": "serious",
+     "nodos": 1,
+     "ejemplo": ".marcador.leaflet-marker-icon.leaflet-interactive:nth-child(2)"
+    }
+   ],
+   "aprobadas": 29,
+   "incompletas": 1
+  },
+  {
+   "vista": "Mis reportes",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 27,
+   "incompletas": 0
+  },
+  {
+   "vista": "Panel",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 23,
+   "incompletas": 0
+  },
+  {
+   "vista": "Gestión",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 27,
+   "incompletas": 1
+  },
+  {
+   "vista": "Relevo",
+   "dispositivo": "movil",
+   "violaciones": [],
+   "aprobadas": 25,
+   "incompletas": 1
+  }
+ ]
+}

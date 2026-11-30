@@ -1,0 +1,1093 @@
+{
+ "ronda": "r2",
+ "fecha": "2026-11-30T02:27:32.101Z",
+ "url": "https://chenky08.github.io/callesegura/",
+ "pruebas": [
+  {
+   "id": "PA-01",
+   "hu": "HU-01",
+   "escenario": "E1 Ingreso por primera vez",
+   "accion": "Abrir la página de inicio",
+   "esperado": "Frase de valor y botones «Ver mapa» y «Reportar un peligro»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Conoce los peligros del camino antes de llegar a ellos» con los botones «Ver mapa» y «Reportar un peligro»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Conoce los peligros del camino antes de llegar a ellos» con los botones «Ver mapa» y «Reportar un peligro»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-02",
+   "hu": "HU-01",
+   "escenario": "E2 Ir al mapa desde el inicio",
+   "accion": "Seleccionar «Ver mapa»",
+   "esperado": "Mapa de peligros centrado en el campus",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se abre el mapa con el campus a la vista"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se abre el mapa con el campus a la vista"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-03",
+   "hu": "HU-02",
+   "escenario": "E1 Hay incidencias activas",
+   "accion": "Abrir el inicio con incidencias activas",
+   "esperado": "Total de activas y las tres más recientes",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Muestra «7 activas» y 3 incidencias, las más recientes"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Muestra «7 activas» y 3 incidencias, las más recientes"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-04",
+   "hu": "HU-02",
+   "escenario": "E2 No hay incidencias activas",
+   "accion": "Abrir el inicio sin incidencias activas",
+   "esperado": "Mensaje «No hay incidencias activas en este momento»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «No hay incidencias activas en este momento.»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «No hay incidencias activas en este momento.»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-05",
+   "hu": "HU-06",
+   "escenario": "E1 Mapa con incidencias",
+   "accion": "Abrir el mapa de peligros",
+   "esperado": "Un marcador por cada incidencia vigente",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "7 marcadores para 7 incidencias vigentes"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "7 marcadores para 7 incidencias vigentes"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-06",
+   "hu": "HU-06",
+   "escenario": "E2 Seleccionar un marcador",
+   "accion": "Seleccionar un marcador",
+   "esperado": "Resumen con tipo, lugar, antigüedad y «Ver detalle»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "El resumen muestra: Poca iluminación · Calle La Pérgola, frente al n.° 120 · hace 10 min · Reportado · Ver detalle"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "El resumen muestra: Poca iluminación · Calle La Pérgola, frente al n.° 120 · hace 10 min · Reportado · Ver detalle"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-07",
+   "hu": "HU-07",
+   "escenario": "E1 Aplicar un filtro",
+   "accion": "Elegir solo «Poca iluminación»",
+   "esperado": "Solo incidencias de ese tipo",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "2 incidencias en la lista y 2 marcadores, todas de «Poca iluminación»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "2 incidencias en la lista y 2 marcadores, todas de «Poca iluminación»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-08",
+   "hu": "HU-07",
+   "escenario": "E2 Filtro sin resultados",
+   "accion": "Elegir un tipo sin incidencias vigentes",
+   "esperado": "«No hay incidencias de este tipo» y «Quitar filtros»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «No hay incidencias de este tipo con los filtros elegidos.\n\nQuitar filtros»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «No hay incidencias de este tipo con los filtros elegidos.\n\nQuitar filtros»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-09",
+   "hu": "HU-08",
+   "escenario": "E1 Ver incidencias de hoy",
+   "accion": "Elegir la antigüedad «Hoy»",
+   "esperado": "Solo incidencias reportadas hoy",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "5 incidencias, todas reportadas hoy"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "5 incidencias, todas reportadas hoy"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-10",
+   "hu": "HU-08",
+   "escenario": "E2 Incluir resueltas",
+   "accion": "Activar el estado «Resuelto»",
+   "esperado": "También se muestran las resueltas, con estilo atenuado",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Opción «Activos y resueltos»: 7 activas y 2 resueltas, resueltas atenuadas"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Opción «Activos y resueltos»: 7 activas y 2 resueltas, resueltas atenuadas"
+    }
+   },
+   "estado": "Cumple",
+   "reejecutada": true
+  },
+  {
+   "id": "PA-11",
+   "hu": "HU-09",
+   "escenario": "E1 Cambiar a lista",
+   "accion": "Seleccionar la vista «Lista»",
+   "esperado": "Mismas incidencias como lista ordenada por más recientes",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "7 incidencias ordenadas de la más reciente a la más antigua"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "7 incidencias ordenadas de la más reciente a la más antigua"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-12",
+   "hu": "HU-09",
+   "escenario": "E2 Ordenar por confirmaciones",
+   "accion": "Elegir «Más confirmadas»",
+   "esperado": "Lista de mayor a menor número de confirmaciones",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Confirmaciones en orden: 8, 6, 5, 3, 2, 1, 1"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Confirmaciones en orden: 8, 6, 5, 3, 2, 1, 1"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-13",
+   "hu": "HU-11",
+   "escenario": "E1 Activar capa de ciclovías",
+   "accion": "Activar «Ciclovías»",
+   "esperado": "Tramos con ciclovía resaltados y en la leyenda",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "2 tramos de ciclovía en el mapa y la leyenda muestra «Ciclovía»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "2 tramos de ciclovía en el mapa y la leyenda muestra «Ciclovía»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-14",
+   "hu": "HU-11",
+   "escenario": "E2 Desactivar una capa",
+   "accion": "Desactivar «Cruces con semáforo»",
+   "esperado": "Los cruces dejan de mostrarse y las incidencias siguen visibles",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "3 cruces antes y 0 después; 7 incidencias siguen visibles"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "3 cruces antes y 0 después; 7 incidencias siguen visibles"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-15",
+   "hu": "HU-12",
+   "escenario": "E1 Activar vista nocturna",
+   "accion": "Activar «Vista nocturna»",
+   "esperado": "Tramos con poca iluminación y peligros que se agravan de noche resaltados",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "El mapa pasa a modo nocturno, 3 tramos con poca iluminación resaltados y 4 incidencias que se agravan de noche destacadas"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "El mapa pasa a modo nocturno, 3 tramos con poca iluminación resaltados y 4 incidencias que se agravan de noche destacadas"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-16",
+   "hu": "HU-12",
+   "escenario": "E2 Sugerencia por horario",
+   "accion": "Abrir el mapa a las 7 p. m. (hora simulada)",
+   "esperado": "Sugerencia «Activar vista nocturna» que se puede aceptar o cerrar",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra la sugerencia con «Activar vista nocturna» y la opción de cerrarla"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra la sugerencia con «Activar vista nocturna» y la opción de cerrarla"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-17",
+   "hu": "HU-13",
+   "escenario": "E1 Abrir detalle con foto",
+   "accion": "Abrir el detalle de una incidencia con fotografía",
+   "esperado": "Foto, tipo, ubicación, fecha y hora",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra la foto con texto alternativo, el tipo, la ubicación y la fecha y hora"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra la foto con texto alternativo, el tipo, la ubicación y la fecha y hora"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-18",
+   "hu": "HU-13",
+   "escenario": "E2 Abrir detalle sin foto",
+   "accion": "Abrir el detalle de una incidencia sin fotografía",
+   "esperado": "Indicador «Sin fotografía» y el resto de datos",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Sin fotografía» y los demás datos"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Sin fotografía» y los demás datos"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-19",
+   "hu": "HU-14",
+   "escenario": "E1 Incidencia en atención",
+   "accion": "Abrir el detalle de una incidencia en atención",
+   "esperado": "Estado «En atención» y pasos anteriores con fechas",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Estado «En atención» con 3 pasos: Reportado (Hoy, 7:24 p. m.), Verificado (Hoy, 7:49 p. m.), En atención (Hoy, 8:24 p. m.)"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Estado «En atención» con 3 pasos: Reportado (Hoy, 7:24 p. m.), Verificado (Hoy, 7:49 p. m.), En atención (Hoy, 8:24 p. m.)"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-20",
+   "hu": "HU-14",
+   "escenario": "E2 Incidencia derivada",
+   "accion": "Abrir el detalle de una incidencia derivada",
+   "esperado": "«Derivado a» con el nombre del responsable",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Derivado a Municipalidad de Santiago de Surco · Obras y tránsito»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Derivado a Municipalidad de Santiago de Surco · Obras y tránsito»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-21",
+   "hu": "HU-15",
+   "escenario": "E1 Confirmar una incidencia",
+   "accion": "Seleccionar «Sigue ahí»",
+   "esperado": "El contador aumenta en uno y aparece «Gracias por confirmar»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Confirmaciones: 5 → 6. Mensaje: «Gracias por confirmar. Ahora son 6 confirmaciones.»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Confirmaciones: 5 → 6. Mensaje: «Gracias por confirmar. Ahora son 6 confirmaciones.»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-22",
+   "hu": "HU-15",
+   "escenario": "E2 Confirmar dos veces el mismo día",
+   "accion": "Volver a confirmar la misma incidencia",
+   "esperado": "Botón deshabilitado con «Ya confirmaste hoy»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "El botón «Ya confirmaste hoy» está deshabilitado"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "El botón «Ya confirmaste hoy» está deshabilitado"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-23",
+   "hu": "HU-16",
+   "escenario": "E1 Indicar que ya no está",
+   "accion": "Seleccionar «Ya no está»",
+   "esperado": "«Gracias, lo revisará el personal» y la incidencia queda marcada para verificación",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Marcas «Ya no está»: 0 → 1. Mensaje: «Gracias, lo revisará el personal.»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Marcas «Ya no está»: 0 → 1. Mensaje: «Gracias, lo revisará el personal.»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-24",
+   "hu": "HU-16",
+   "escenario": "E2 Varias personas indican que ya no está",
+   "accion": "Abrir el panel con una incidencia marcada tres veces",
+   "esperado": "Etiqueta «Posiblemente resuelta»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "CS-2026-0142 aparece con «Posiblemente resuelta (3 personas indicaron que ya no está)»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "CS-2026-0142 aparece con «Posiblemente resuelta (3 personas indicaron que ya no está)»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-25",
+   "hu": "HU-17",
+   "escenario": "E1 Usar mi ubicación",
+   "accion": "Seleccionar «Usar mi ubicación» con permiso concedido (posición simulada junto a la Puerta 2)",
+   "esperado": "Marcador en la posición y calle de referencia",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se coloca el marcador y la referencia es «Puerta 2 (acceso peatonal)». Lugar marcado cerca de Puerta 2 (acceso peatonal)."
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se coloca el marcador y la referencia es «Puerta 2 (acceso peatonal)». Lugar marcado cerca de Puerta 2 (acceso peatonal)."
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-26",
+   "hu": "HU-17",
+   "escenario": "E2 Ubicación no permitida",
+   "accion": "Seleccionar «Usar mi ubicación» sin permiso",
+   "esperado": "«Marca el punto en el mapa» y marcador manual",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje: «Marca el punto en el mapa: no se pudo usar tu ubicación. También puedes elegir una referencia.». Después se coloca el marcador tocando el mapa"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje: «Marca el punto en el mapa: no se pudo usar tu ubicación. También puedes elegir una referencia.». Después se coloca el marcador tocando el mapa"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-27",
+   "hu": "HU-18",
+   "escenario": "E1 Elegir un tipo",
+   "accion": "Seleccionar «Poca iluminación»",
+   "esperado": "El tipo queda marcado como seleccionado",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "La opción queda seleccionada y resaltada (rgb(220, 230, 245))"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "La opción queda seleccionada y resaltada (rgb(220, 230, 245))"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-28",
+   "hu": "HU-18",
+   "escenario": "E2 Elegir «Otro»",
+   "accion": "Seleccionar «Otro» y enviar sin descripción",
+   "esperado": "La descripción se pide como obligatoria",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se pide la descripción: «Revisa un dato antes de enviar: Falta la descripción del peligro.»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se pide la descripción: «Revisa un dato antes de enviar: Falta la descripción del peligro.»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-29",
+   "hu": "HU-19",
+   "escenario": "E1 Adjuntar foto válida",
+   "accion": "Adjuntar una imagen JPG de 2,2 MB",
+   "esperado": "Vista previa y opción «Quitar»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra la vista previa y el botón «Quitar foto»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra la vista previa y el botón «Quitar foto»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-30",
+   "hu": "HU-19",
+   "escenario": "E2 Archivo no admitido",
+   "accion": "Adjuntar un archivo PDF",
+   "esperado": "«Adjunta una imagen JPG o PNG» y el archivo no se carga",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje: «Adjunta una imagen JPG o PNG. El archivo elegido no es una imagen admitida.»; no se carga el archivo"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje: «Adjunta una imagen JPG o PNG. El archivo elegido no es una imagen admitida.»; no se carga el archivo"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-31",
+   "hu": "HU-20",
+   "escenario": "E1 Elegir severidad alta",
+   "accion": "Seleccionar la severidad «Alta»",
+   "esperado": "Descripción «Puede causar una caída o un atropello»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "La opción muestra «Alta: Puede causar una caída o un atropello»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "La opción muestra «Alta: Puede causar una caída o un atropello»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-32",
+   "hu": "HU-20",
+   "escenario": "E2 Enviar sin severidad",
+   "accion": "Completar ubicación y tipo y enviar sin severidad",
+   "esperado": "«Indica qué tan peligroso es» junto al campo",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje junto al campo: «Indica qué tan peligroso es.»; no se envía"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje junto al campo: «Indica qué tan peligroso es.»; no se envía"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-33",
+   "hu": "HU-22",
+   "escenario": "E1 Existe un reporte cercano",
+   "accion": "Marcar un punto a menos de 50 m de una incidencia de «Poca iluminación» y elegir ese tipo",
+   "esperado": "«Ya hay un reporte similar aquí» con las dos opciones",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Aviso: «Ya hay un reporte similar aquí «Poca iluminación», a 0 m, enviado hace 25 min (CS-2026-0148). ¿Es el mismo peligro?» con «Es el mismo, confirmar» y «Es otro, continuar»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Aviso: «Ya hay un reporte similar aquí «Poca iluminación», a 0 m, enviado hace 25 min (CS-2026-0148). ¿Es el mismo peligro?» con «Es el mismo, confirmar» y «Es otro, continuar»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-34",
+   "hu": "HU-22",
+   "escenario": "E2 Confirmar el existente",
+   "accion": "Seleccionar «Es el mismo, confirmar»",
+   "esperado": "Se suma la confirmación y no se crea otra incidencia",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Confirmaciones de CS-2026-0148: 5 → 6; total de incidencias sin cambios (9)"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Confirmaciones de CS-2026-0148: 5 → 6; total de incidencias sin cambios (9)"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-35",
+   "hu": "HU-23",
+   "escenario": "E1 Enviar con campos faltantes",
+   "accion": "Enviar sin indicar la ubicación",
+   "esperado": "«Marca dónde está el peligro» junto al mapa y no se envía",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje: «Marca dónde está el peligro: toca el mapa, usa tu ubicación o elige una referencia de la lista.»; no se envía"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje: «Marca dónde está el peligro: toca el mapa, usa tu ubicación o elige una referencia de la lista.»; no se envía"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-36",
+   "hu": "HU-23",
+   "escenario": "E2 Corregir un error",
+   "accion": "Completar la ubicación después del error",
+   "esperado": "El mensaje de error desaparece",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "El error aparece y desaparece al completar la ubicación"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "El error aparece y desaparece al completar la ubicación"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-37",
+   "hu": "HU-24",
+   "escenario": "E1 Envío correcto",
+   "accion": "Completar los campos obligatorios y enviar",
+   "esperado": "«Reporte enviado» con código de seguimiento",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Reporte enviado» con el código CS-2026-0151"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Reporte enviado» con el código CS-2026-0151"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-38",
+   "hu": "HU-24",
+   "escenario": "E2 Ver el reporte enviado",
+   "accion": "Seleccionar «Ver mi reporte»",
+   "esperado": "Detalle del reporte con estado «Reportado»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se abre #incidencia/CS-2026-0151 con estado «Reportado»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se abre #incidencia/CS-2026-0151 con estado «Reportado»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-39",
+   "hu": "HU-25",
+   "escenario": "E1 Comparar rutas",
+   "accion": "Elegir un punto de partida y un acceso",
+   "esperado": "Dos rutas con distancia, tiempo e incidencias",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Ruta A Más corta Menos riesgo 335 m · 4 min a pie 1 media Ver incidencias y motivos (2) | Ruta B 633 m · 8 min a pie (+4 min) 1 alta  2 medias Ver incidencias y motivos (4)"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Ruta A Más corta Menos riesgo 335 m · 4 min a pie 1 media Ver incidencias y motivos (2) | Ruta B 633 m · 8 min a pie (+4 min) 1 alta  2 medias Ver incidencias y motivos (4)"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-40",
+   "hu": "HU-25",
+   "escenario": "E2 Rutas sin incidencias",
+   "accion": "Comparar rutas sin incidencias vigentes",
+   "esperado": "«Sin incidencias reportadas» en ambas y se destaca la más corta",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "2 rutas muestran «Sin incidencias reportadas» a la vista y una se marca como «Más corta»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "2 rutas muestran «Sin incidencias reportadas» a la vista y una se marca como «Más corta»"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-41",
+   "hu": "HU-26",
+   "escenario": "E1 Ver incidencias de una ruta",
+   "accion": "Desplegar «Ver incidencias» en una ruta",
+   "esperado": "Lista de incidencias de esa ruta",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "El desplegable se llama «Ver incidencias y motivos (4)» y muestra 5 elementos"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "El desplegable se llama «Ver incidencias y motivos (4)» y muestra 5 elementos"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-42",
+   "hu": "HU-26",
+   "escenario": "E2 Abrir una incidencia de la ruta",
+   "accion": "Seleccionar una incidencia de la lista de la ruta",
+   "esperado": "Se abre su detalle",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se abre #incidencia/CS-2026-0148"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se abre #incidencia/CS-2026-0148"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-43",
+   "hu": "HU-33",
+   "escenario": "E1 Tengo reportes enviados",
+   "accion": "Abrir «Mis reportes» con reportes enviados",
+   "esperado": "Cada reporte con su estado actual",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Vereda dañada o buzón abierto\n (Resuelto)"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Vereda dañada o buzón abierto\n (Resuelto)"
+    }
+   },
+   "estado": "Cumple",
+   "reejecutada": true
+  },
+  {
+   "id": "PA-44",
+   "hu": "HU-33",
+   "escenario": "E2 Aún no tengo reportes",
+   "accion": "Abrir «Mis reportes» sin reportes",
+   "esperado": "«Aún no has reportado» y «Reportar un peligro»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Aún no has reportado ningún peligro desde este dispositivo.\n\nReportar un peligro»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Aún no has reportado ningún peligro desde este dispositivo.\n\nReportar un peligro»"
+    }
+   },
+   "estado": "Cumple",
+   "reejecutada": true
+  },
+  {
+   "id": "PA-45",
+   "hu": "HU-34",
+   "escenario": "E1 Reporte resuelto",
+   "accion": "Abrir la plataforma con un reporte propio cerrado",
+   "esperado": "Aviso de reporte resuelto con la nota de cierre",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "La navegación marca un aviso nuevo. Aviso: «Reporte resuelto Tu reporte CS-2026-0131 (Vereda dañada, Pasaje Tundras) fue resuelto: se reparó la losa.»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "La navegación marca un aviso nuevo. Aviso: «Reporte resuelto Tu reporte CS-2026-0131 (Vereda dañada, Pasaje Tundras) fue resuelto: se reparó la losa.»"
+    }
+   },
+   "estado": "Cumple",
+   "reejecutada": true
+  },
+  {
+   "id": "PA-46",
+   "hu": "HU-34",
+   "escenario": "E2 Abrir el reporte desde el aviso",
+   "accion": "Seleccionar el aviso de reporte resuelto",
+   "esperado": "Detalle con estado «Resuelto»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se abre #incidencia/CS-2026-0131 con estado «Resuelto»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se abre #incidencia/CS-2026-0131 con estado «Resuelto»"
+    }
+   },
+   "estado": "Cumple",
+   "reejecutada": true
+  },
+  {
+   "id": "PA-47",
+   "hu": "HU-36",
+   "escenario": "E1 Abrir la bandeja",
+   "accion": "Abrir el panel como personal operativo",
+   "esperado": "Todas las incidencias activas en una sola lista",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "7 incidencias activas en la bandeja (7 en total)"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "7 incidencias activas en la bandeja (7 en total)"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-48",
+   "hu": "HU-36",
+   "escenario": "E2 Acceso sin permiso",
+   "accion": "Intentar abrir el panel desde la vista de la comunidad",
+   "esperado": "«Esta sección es solo para personal operativo»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Esta sección es solo para personal operativo» y no se muestra el panel"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Esta sección es solo para personal operativo» y no se muestra el panel"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-49",
+   "hu": "HU-37",
+   "escenario": "E1 Orden por prioridad",
+   "accion": "Abrir la bandeja con incidencias de distinta severidad",
+   "esperado": "Las de severidad alta primero",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Orden de severidad: Alta, Alta, Media, Media, Media, Media, Baja"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Orden de severidad: Alta, Alta, Media, Media, Media, Media, Baja"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-50",
+   "hu": "HU-37",
+   "escenario": "E2 Empate en severidad",
+   "accion": "Ver la bandeja en orden de prioridad con dos incidencias altas",
+   "esperado": "Primero la que tiene más confirmaciones",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Altas en orden: CS-2026-0147 (8), CS-2026-0148 (5)"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Altas en orden: CS-2026-0147 (8), CS-2026-0148 (5)"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-51",
+   "hu": "HU-41",
+   "escenario": "E1 Verificar con nota",
+   "accion": "Marcar como verificada una incidencia reportada, con nota",
+   "esperado": "Pasa a «Verificado» con el nombre y la hora",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Último paso: Verificado · Hoy, 9:26 p. m. · J. Cortés, agente de seguridad · Se comprobó la obra en el lugar."
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Último paso: Verificado · Hoy, 9:26 p. m. · J. Cortés, agente de seguridad · Se comprobó la obra en el lugar."
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-52",
+   "hu": "HU-41",
+   "escenario": "E2 Descartar una incidencia",
+   "accion": "Seleccionar «No procede» con el motivo",
+   "esperado": "Pasa a «Descartado» y deja de mostrarse en el mapa",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Estado resultante: «Descartado»; ya no aparece en el mapa"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Estado resultante: «Descartado»; ya no aparece en el mapa"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-53",
+   "hu": "HU-43",
+   "escenario": "E1 Derivar a la municipalidad",
+   "accion": "Derivar una incidencia verificada a la municipalidad con nota",
+   "esperado": "«Derivado a Municipalidad» con la fecha",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Se muestra «Derivado a Municipalidad de Santiago de Surco · Alumbrado público»; último paso: Derivado · Hoy, 9:26 p. m. · J. Cortés, agente de seguridad · Derivado a Municipalidad de Santiago de Surco · Alumbrado público. Se pidió revisar la luminaria."
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Se muestra «Derivado a Municipalidad de Santiago de Surco · Alumbrado público»; último paso: Derivado · Hoy, 9:27 p. m. · J. Cortés, agente de seguridad · Derivado a Municipalidad de Santiago de Surco · Alumbrado público. Se pidió revisar la luminaria."
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-54",
+   "hu": "HU-43",
+   "escenario": "E2 Derivar sin responsable",
+   "accion": "Guardar la derivación sin elegir responsable",
+   "esperado": "«Elige un responsable»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje: «Elige un responsable.»; no se guarda"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje: «Elige un responsable.»; no se guarda"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-55",
+   "hu": "HU-44",
+   "escenario": "E1 Pasar a «En atención»",
+   "accion": "Cambiar a «En atención» con nota",
+   "esperado": "La línea de tiempo muestra el cambio con nombre y hora",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Último paso: En atención · Hoy, 9:27 p. m. · J. Cortés, agente de seguridad · Mantenimiento en camino."
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Último paso: En atención · Hoy, 9:27 p. m. · J. Cortés, agente de seguridad · Mantenimiento en camino."
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-56",
+   "hu": "HU-44",
+   "escenario": "E2 Cambio sin nota",
+   "accion": "Guardar un cambio de estado sin nota",
+   "esperado": "«Describe qué se hizo»",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje: «Describe qué se hizo.»; el estado no cambia"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje: «Describe qué se hizo.»; el estado no cambia"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-57",
+   "hu": "HU-45",
+   "escenario": "E1 Cerrar con nota",
+   "accion": "Cerrar una incidencia en atención indicando qué se hizo",
+   "esperado": "Pasa a «Resuelto» y se notifica a quienes la reportaron",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Estado «Resuelto». Incidencia cerrada. Se notificó a 6 personas. Se crea el aviso en «Mis reportes» de quien reportó."
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Estado «Resuelto». Incidencia cerrada. Se notificó a 6 personas. Se crea el aviso en «Mis reportes» de quien reportó."
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-58",
+   "hu": "HU-45",
+   "escenario": "E2 Reabrir una incidencia",
+   "accion": "Seleccionar «Reabrir» en una incidencia cerrada",
+   "esperado": "Vuelve a «En atención» y se registra en la línea de tiempo",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Estado «En atención»; último paso: En atención · Hoy, 9:27 p. m. · J. Cortés, agente de seguridad · Reabierta: Una vecina indicó que la losa se volvió a levantar."
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Estado «En atención»; último paso: En atención · Hoy, 9:27 p. m. · J. Cortés, agente de seguridad · Reabierta: Una vecina indicó que la losa se volvió a levantar."
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-59",
+   "hu": "HU-46",
+   "escenario": "E1 Iniciar turno con pendientes",
+   "accion": "Abrir «Relevo de turno»",
+   "esperado": "Reportes activos con su última nota",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "7 reportes activos, cada uno con su última nota"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "7 reportes activos, cada uno con su última nota"
+    }
+   },
+   "estado": "Cumple"
+  },
+  {
+   "id": "PA-60",
+   "hu": "HU-46",
+   "escenario": "E2 Confirmar el relevo",
+   "accion": "Seleccionar «Relevo recibido»",
+   "esperado": "Se registra el nombre y la hora de recepción",
+   "resultados": {
+    "escritorio": {
+     "ok": true,
+     "obtenido": "Mensaje: «Relevo recibido por J. Cortés (Hoy, 9:27 p. m.). Ya estás a cargo de estas incidencias.»"
+    },
+    "movil": {
+     "ok": true,
+     "obtenido": "Mensaje: «Relevo recibido por J. Cortés (Hoy, 9:27 p. m.). Ya estás a cargo de estas incidencias.»"
+    }
+   },
+   "estado": "Cumple"
+  }
+ ],
+ "nota": "PA-10 y PA-43 a PA-46 se repitieron sobre la versión final, después de ajustar el estilo atenuado de las incidencias resueltas por la auditoría axe-core."
+}

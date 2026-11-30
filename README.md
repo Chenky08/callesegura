@@ -76,3 +76,13 @@ También quedaron implementadas, fuera del conteo de las 30 HU core, la búsqued
 | Fabian Villegas, Luis Miguel | U20251E028 | QA y usabilidad |
 
 Los datos de incidencias son ficticios y solo sirven para la demostración. Mapa © colaboradores de OpenStreetMap.
+
+## Pruebas
+
+La carpeta `pruebas/` contiene las pruebas de aceptación y la auditoría de accesibilidad que se ejecutaron sobre la versión publicada:
+
+- `pruebas_aceptacion.mjs`: 60 casos (PA-01 a PA-60), dos por cada una de las 30 HU núcleo, derivados de sus escenarios Gherkin. Cada caso se ejecuta en escritorio (1440 px) y en móvil (375 px) con Microsoft Edge sin interfaz. Uso: `node pruebas/pruebas_aceptacion.mjs r2`.
+- `auditoria_axe.mjs`: auditoría con axe-core 4.10 (WCAG 2.2 A y AA) de diez vistas en escritorio y móvil.
+- `resultados_r1.json` y `resultados_r2.json`: resultados de la primera ronda (33 de 60 casos cumplen) y de la segunda, después de las correcciones (60 de 60).
+- `axe_resultados.json`: resultado de la auditoría de accesibilidad.
+- `foto_2mb.jpg` y `documento.pdf`: archivos de prueba para la carga de fotos.
