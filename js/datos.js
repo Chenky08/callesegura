@@ -7,9 +7,9 @@ CS.CAMPUS = { lat: -12.10425, lng: -76.96300, nombre: "Campus UPC Monterrico" };
 
 CS.TIPOS = {
   cierre:     { nombre: "Cierre u obra",              icono: "i-ban" },
-  iluminacion:{ nombre: "Poca iluminación",           icono: "i-bulb" },
-  vereda:     { nombre: "Vereda dañada o buzón abierto", icono: "i-info" },
-  cruce:      { nombre: "Cruce sin semáforo",         icono: "i-traffic" },
+  iluminacion:{ nombre: "Poca iluminación",           icono: "i-bulb", deNoche: true },
+  vereda:     { nombre: "Vereda dañada o buzón abierto", icono: "i-info", deNoche: true },
+  cruce:      { nombre: "Cruce sin semáforo",         icono: "i-traffic", deNoche: true },
   ciclovia:   { nombre: "Ciclovía obstruida",         icono: "i-bike" },
   vehiculo:   { nombre: "Vehículo mal estacionado",   icono: "i-car" },
   accidente:  { nombre: "Accidente",                  icono: "i-alert" },
@@ -103,7 +103,7 @@ CS.SEMILLA = [
             { estado: "Verificado", min: 95, quien: "M. Quispe, agente de seguridad", nota: "Tránsito intenso a la salida de clases." },
             { estado: "En atención", min: 60, quien: "M. Quispe, agente de seguridad", nota: "Se pidió apoyo para ordenar el paso." }] },
   { id: "CS-2026-0142", tipo: "vehiculo", sev: "media", estado: "Verificado", ref: "Esquina de la entrada principal",
-    lat: -12.10350, lng: -76.96338, min: 1380, conf: 2, personas: "Varias personas", yaNoEsta: 1,
+    lat: -12.10350, lng: -76.96338, min: 1380, conf: 2, personas: "Varias personas", yaNoEsta: 3,
     desc: "Una camioneta estacionada sobre el cruce peatonal obliga a rodearla por la pista.",
     linea: [{ estado: "Reportado", min: 1380, quien: "por un docente", nota: "" },
             { estado: "Verificado", min: 1320, quien: "M. Quispe, agente de seguridad", nota: "Se habló con el conductor." }] },

@@ -13,9 +13,9 @@
     return '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="' + c + '" stroke="#fff" stroke-width="2.5"/>' + forma + "</svg>";
   }
 
-  CS.iconoInc = function (sev, sel) {
-    const t = sel ? 42 : 34;
-    return L.divIcon({ className: "marcador" + (sel ? " sel" : ""), html: svgMarcador(sev), iconSize: [t, t], iconAnchor: [t / 2, t / 2] });
+  CS.iconoInc = function (sev, sel, destacado) {
+    const t = sel || destacado ? 42 : 34;
+    return L.divIcon({ className: "marcador" + (sel ? " sel" : "") + (destacado ? " destacado" : ""), html: svgMarcador(sev), iconSize: [t, t], iconAnchor: [t / 2, t / 2] });
   };
 
   CS.crearMapa = function (el, opciones) {
@@ -36,9 +36,9 @@
     return mapa;
   };
 
-  CS.marcadorInc = function (inc, sel) {
+  CS.marcadorInc = function (inc, sel, destacado, atenuado) {
     const m = L.marker([inc.lat, inc.lng], {
-      icon: CS.iconoInc(inc.sev, sel),
+      icon: CS.iconoInc(inc.sev, sel, destacado), opacity: atenuado ? 0.5 : 1,
       title: CS.TIPOS[inc.tipo].nombre + ", severidad " + inc.sev + ", " + inc.estado + ". " + inc.ref,
       alt: CS.TIPOS[inc.tipo].nombre, riseOnHover: true
     });
@@ -46,7 +46,9 @@
   };
 
   /* ---------- Vista del mapa ---------- */
-  const f = { tipo: "todos", estado: "activos", edad: 7, texto: "", orden: "prioridad" };
+  const INICIAL = { tipo: "todos", estado: "activos", edad: "7", texto: "", orden: "recientes" };
+  const f = Object.assign({}, INICIAL);
+  let bannerCerrado = false;
   let mapa, capaInc, capaSem, capaCic, capaOsc, listo = false;
 
   function filtrar() {
@@ -54,9 +56,11 @@
     const q = f.texto.trim().toLowerCase();
     return CS.estado.incidencias.filter((i) => {
       if (f.tipo !== "todos" && i.tipo !== f.tipo) return false;
-      if (f.estado === "activos" && i.estado === "Resuelto") return false;
+      if (i.estado === "Descartado") return false;
+      if (f.estado === "activos" && CS.cerrado(i.estado)) return false;
       if (f.estado !== "activos" && f.estado !== "todos" && i.estado !== f.estado) return false;
-      if (f.edad > 0 && ahora - i.fecha > f.edad * 86400000) return false;
+      if (f.edad === "hoy" && new Date(i.fecha).toDateString() !== new Date().toDateString()) return false;
+      if (f.edad !== "hoy" && Number(f.edad) > 0 && ahora - i.fecha > Number(f.edad) * 86400000) return false;
       if (q && !(i.ref.toLowerCase().includes(q) || CS.TIPOS[i.tipo].nombre.toLowerCase().includes(q) || i.id.toLowerCase().includes(q))) return false;
       return true;
     });
@@ -73,23 +77,22 @@
 
   CS.itemInc = function (i, href) {
     const t = CS.TIPOS[i.tipo];
-    return '<li><a class="item-inc" href="' + (href || "#incidencia/" + i.id) + '">' +
+    return '<li><a class="item-inc' + (CS.cerrado(i.estado) ? " atenuada" : "") + '" href="' + (href || "#incidencia/" + i.id) + '">' +
       '<span class="item-ico sev-' + i.sev + '">' + CS.icono(t.icono) + "</span>" +
       '<p class="item-t">' + CS.esc(t.nombre) + ' <span class="sr">, severidad ' + i.sev + "</span></p>" +
       '<p class="item-sub">' + CS.esc(i.ref) + " · " + CS.hace(i.fecha) + "</p>" +
-      '<span class="item-meta">' + CS.badgeEstado(i.estado) + "<span>" + i.conf + (i.conf === 1 ? " confirmación" : " confirmaciones") + "</span></span>" +
+      '<span class="item-meta">' + CS.badgeEstado(i.estado, i.responsable) + "<span>" + i.conf + (i.conf === 1 ? " confirmación" : " confirmaciones") + "</span></span>" +
       "</a></li>";
   };
 
   function chipsTipos() {
-    const base = CS.estado.incidencias.filter((i) => i.estado !== "Resuelto");
+    const base = CS.activas();
     const cuenta = {};
     base.forEach((i) => { cuenta[i.tipo] = (cuenta[i.tipo] || 0) + 1; });
     let html = '<button type="button" class="chip" data-tipo="todos" aria-pressed="' + (f.tipo === "todos") + '">Todos · ' + base.length + "</button>";
     Object.keys(CS.TIPOS).forEach((k) => {
-      if (!cuenta[k]) return;
       const nombre = k === "vereda" ? "Vereda dañada" : k === "ciclovia" ? "Ciclovía" : k === "vehiculo" ? "Vehículo" : CS.TIPOS[k].nombre;
-      html += '<button type="button" class="chip" data-tipo="' + k + '" aria-pressed="' + (f.tipo === k) + '">' + nombre + " · " + cuenta[k] + "</button>";
+      html += '<button type="button" class="chip" data-tipo="' + k + '" aria-pressed="' + (f.tipo === k) + '">' + nombre + " · " + (cuenta[k] || 0) + "</button>";
     });
     document.getElementById("filtro-tipos").innerHTML = html;
   }
@@ -99,14 +102,16 @@
     document.getElementById("lista-n").textContent = lista.length;
     document.getElementById("mapa-lista").innerHTML = lista.length
       ? lista.map((i) => CS.itemInc(i)).join("")
-      : '<li class="vacio">No hay incidencias con estos filtros. Prueba con otra antigüedad o estado.</li>';
+      : '<li class="vacio"><p>' + (f.tipo !== "todos" ? "No hay incidencias de este tipo con los filtros elegidos." : "No hay incidencias con estos filtros.") +
+        '</p><button type="button" class="btn btn-sec" id="quitar-filtros">Quitar filtros</button></li>';
     document.getElementById("lista-estado").textContent = lista.length + (lista.length === 1 ? " incidencia encontrada" : " incidencias encontradas");
     if (!mapa) return;
     capaInc.clearLayers();
+    const noche = document.getElementById("capa-noche").checked;
     lista.forEach((i) => {
-      const m = CS.marcadorInc(i);
+      const m = CS.marcadorInc(i, false, noche && CS.TIPOS[i.tipo].deNoche, CS.cerrado(i.estado));
       m.bindPopup('<p><strong>' + CS.esc(CS.TIPOS[i.tipo].nombre) + "</strong></p><p>" + CS.esc(i.ref) + " · " + CS.hace(i.fecha) + "</p><p>" +
-        CS.badgeEstado(i.estado) + '</p><a href="#incidencia/' + i.id + '">Ver detalle</a>');
+        CS.badgeEstado(i.estado, i.responsable) + '</p><a href="#incidencia/' + i.id + '">Ver detalle</a>');
       capaInc.addLayer(m);
     });
   }
@@ -122,7 +127,8 @@
     document.querySelector(".ley-cic").hidden = !cic;
     document.querySelector(".ley-osc").hidden = !noche;
     const h = new Date().getHours();
-    document.getElementById("banner-noche").hidden = noche || !(h >= 18 || h < 6);
+    document.getElementById("banner-noche").hidden = bannerCerrado || noche || !(h >= 18 || h < 6);
+    pintar(); // las incidencias que empeoran de noche se destacan en la vista nocturna
   }
 
   function iniciarMapa() {
@@ -144,7 +150,17 @@
         f.tipo = b.dataset.tipo; chipsTipos(); pintar();
       });
       document.getElementById("filtro-estado").addEventListener("change", (e) => { f.estado = e.target.value; pintar(); });
-      document.getElementById("filtro-edad").addEventListener("change", (e) => { f.edad = Number(e.target.value); pintar(); });
+      document.getElementById("filtro-edad").addEventListener("change", (e) => { f.edad = e.target.value; pintar(); });
+      document.getElementById("mapa-lista").addEventListener("click", (e) => {
+        if (!e.target.closest("#quitar-filtros")) return;
+        Object.assign(f, INICIAL, { orden: f.orden });
+        document.getElementById("filtro-estado").value = f.estado; document.getElementById("filtro-edad").value = f.edad; document.getElementById("buscar").value = "";
+        chipsTipos(); pintar(); CS.avisar("Se quitaron los filtros.");
+        document.querySelector('[data-tipo="todos"]').focus();
+      });
+      document.getElementById("btn-cerrar-noche").addEventListener("click", () => {
+        bannerCerrado = true; capas(); document.getElementById("buscar").focus();
+      });
       document.getElementById("buscar").addEventListener("input", (e) => {
         f.texto = e.target.value; pintar();
         const ref = CS.REFERENCIAS.find((r) => r.nombre.toLowerCase().includes(f.texto.trim().toLowerCase()));

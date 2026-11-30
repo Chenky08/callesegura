@@ -435,3 +435,11 @@ body[data-modo="operativo"] .orden-primero { order: -1; }
   .flotante { right: 6px; bottom: 26px; min-height: 44px; padding: 0 14px; font-size: .9375rem; }
   .btn-modo { padding: 0 10px; font-size: .8125rem; }
 }
+
+/* Correcciones de las pruebas de aceptación (ronda 1) */
+.item-inc.atenuada { opacity: .6; }
+.marcador.destacado svg { width: 42px; height: 42px; filter: drop-shadow(0 0 5px #F59E0B) drop-shadow(0 0 2px #F59E0B); }
+.btn-cerrar { margin-left: auto; align-self: flex-start; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--marino); cursor: pointer; }
+.btn-cerrar:hover { background: rgba(18, 48, 92, .1); }
+.vacio .btn { margin-top: 8px; }
+.sin-foto { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #CBD5E1; font-weight: 500; }
