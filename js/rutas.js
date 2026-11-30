@@ -38,9 +38,9 @@
   function razones(a) { // HU-26: por qué una ruta tiene más riesgo
     const li = [];
     const altas = a.incs.filter((i) => i.sev === "alta").length, medias = a.incs.filter((i) => i.sev === "media").length;
-    if (!a.incs.length) li.push('<li class="ok-txt">' + CS.icono("i-check") + "Sin incidencias activas en el trayecto</li>");
-    a.incs.forEach((i) => li.push("<li>" + CS.icono(i.sev === "alta" ? "i-alert" : "i-info") + "<span><strong>" + CS.esc(CS.TIPOS[i.tipo].nombre) +
-      "</strong> (severidad " + i.sev + ", " + i.estado.toLowerCase() + ") en " + CS.esc(i.ref) + "</span></li>"));
+    if (!a.incs.length) li.push('<li class="ok-txt">' + CS.icono("i-check") + "Sin incidencias reportadas en el trayecto</li>");
+    a.incs.forEach((i) => li.push("<li>" + CS.icono(i.sev === "alta" ? "i-alert" : "i-info") + '<span><a href="#incidencia/' + i.id + '">' + CS.esc(CS.TIPOS[i.tipo].nombre) +
+      "</a> (severidad " + i.sev + ", " + i.estado.toLowerCase() + ") en " + CS.esc(i.ref) + "</span></li>"));
     a.oscuros.forEach((t) => li.push("<li>" + CS.icono("i-moon") + "<span>De noche pasa por un tramo con poca iluminación: " + CS.esc(t.nombre) + "</span></li>"));
     return { html: li.join(""), altas: altas, medias: medias };
   }
@@ -61,8 +61,8 @@
       return '<section class="tarjeta ruta' + (elegida === a.id ? " elegida" : "") + '" aria-labelledby="ruta-' + a.id + '">' +
         '<h2 id="ruta-' + a.id + '"><span class="ruta-cab-' + a.id.toLowerCase() + '" aria-hidden="true">●</span> Ruta ' + a.id + " " + etiquetas + "</h2>" +
         "<p>" + Math.round(a.metros) + " m · " + min + " min " + (modo === "pie" ? "a pie" : "en scooter o bicicleta") + (extra > 0 ? " (+" + extra + " min)" : "") + "</p>" +
-        (resumen ? "<p>" + resumen + "</p>" : "") +
-        '<details><summary class="enlace">¿Por qué este nivel de riesgo?</summary><ul class="ruta-razones">' + rz.html + "</ul></details>" +
+        (resumen ? "<p>" + resumen + "</p>" : '<p class="ok-txt">' + CS.icono("i-check") + " Sin incidencias reportadas</p>") +
+        '<details><summary class="enlace">Ver incidencias y motivos (' + a.incs.length + ')</summary><ul class="ruta-razones">' + rz.html + "</ul></details>" +
         '<button type="button" class="btn ' + (elegida === a.id ? "btn-sec" : "btn-primario") + '" data-elegir="' + a.id + '" aria-pressed="' + (elegida === a.id) + '">' +
         (elegida === a.id ? "Ruta elegida" : "Elegir esta ruta") + "</button></section>";
     }).join("");

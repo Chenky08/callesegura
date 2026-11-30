@@ -53,12 +53,12 @@
 
   function error(campo, texto) {
     const p = $("err-" + campo); p.textContent = texto; p.hidden = false;
-    const ctrl = { ubic: "rep-ref", tipo: null, sev: null, foto: "rep-foto", dup: null }[campo];
+    const ctrl = { ubic: "rep-ref", tipo: null, sev: null, foto: "rep-foto", dup: null, desc: "rep-desc" }[campo];
     if (ctrl) $(ctrl).setAttribute("aria-invalid", "true");
   }
   function limpiarError(campo) {
     const p = $("err-" + campo); if (p) p.hidden = true;
-    const ctrl = { ubic: "rep-ref", foto: "rep-foto" }[campo];
+    const ctrl = { ubic: "rep-ref", foto: "rep-foto", desc: "rep-desc" }[campo];
     if (ctrl) $(ctrl).removeAttribute("aria-invalid");
   }
 
@@ -66,8 +66,8 @@
   function leerFoto(file) {
     limpiarError("foto"); r.foto = null; $("foto-prev").hidden = true;
     if (!file) return;
-    if (!/^image\/(jpeg|png)$/.test(file.type)) { error("foto", "El archivo debe ser JPG o PNG."); $("rep-foto").value = ""; return; }
-    if (file.size > MAX_FOTO) { error("foto", "La foto pesa más de 5 MB. Elige una más liviana."); $("rep-foto").value = ""; return; }
+    if (!/^image\/(jpeg|png)$/.test(file.type)) { error("foto", "Adjunta una imagen JPG o PNG. El archivo elegido no es una imagen admitida."); $("rep-foto").value = ""; return; }
+    if (file.size > MAX_FOTO) { error("foto", "Adjunta una imagen JPG o PNG de hasta 5 MB. La foto elegida pesa más."); $("rep-foto").value = ""; return; }
     const lector = new FileReader();
     lector.onload = () => {
       const img = new Image();
@@ -99,9 +99,13 @@
       const ref = referenciaEscrita();
       if (ref) fijar(ref.lat, ref.lng, "ref");
     }
-    if (!r.pos) { error("ubic", "Marca el lugar en el mapa, usa tu ubicación o elige una referencia de la lista."); errores.push(["rep-ref", "Falta indicar dónde está el peligro."]); }
+    if (!r.pos) { error("ubic", "Marca dónde está el peligro: toca el mapa, usa tu ubicación o elige una referencia de la lista."); errores.push(["rep-ref", "Falta indicar dónde está el peligro."]); }
     if (!tipoSel()) { error("tipo", "Elige el tipo de peligro."); errores.push(["paso-tipo", "Falta el tipo de peligro."]); }
     if (!sevSel()) { error("sev", "Indica qué tan peligroso es."); errores.push(["paso-sev", "Falta la severidad."]); }
+    if (tipoSel() === "otro" && !$("rep-desc").value.trim()) {
+      error("desc", "Describe el peligro: es obligatorio cuando eliges «Otro».");
+      errores.push(["rep-desc", "Falta la descripción del peligro."]);
+    }
     if (r.dup && !r.decisionDup) { error("dup", "Indica si es el mismo peligro o uno distinto."); errores.push(["dup-mismo", "Hay un reporte similar: indica si es el mismo."]); }
     const caja = $("rep-errores");
     if (errores.length) {
@@ -139,7 +143,8 @@
     r.pos = null; r.foto = null; r.dup = null; r.decisionDup = null;
     if (marca) { marca.remove(); marca = null; }
     $("foto-prev").hidden = true; $("dup-aviso").hidden = true; $("dup-acciones").hidden = true; $("rep-errores").hidden = true;
-    ["ubic", "tipo", "sev", "foto", "dup"].forEach(limpiarError);
+    ["ubic", "tipo", "sev", "foto", "dup", "desc"].forEach(limpiarError);
+    $("desc-oblig").textContent = "(opcional)";
     $("ubic-estado").textContent = ""; $("desc-cuenta").textContent = "200 caracteres restantes";
   }
 
@@ -150,24 +155,33 @@
       mapa = CS.crearMapa("mapa-rep", { zoom: 17, rueda: false });
       mapa.on("click", (e) => fijar(e.latlng.lat, e.latlng.lng, "mapa"));
       $("btn-ubicacion").addEventListener("click", () => {
-        if (!navigator.geolocation) { error("ubic", "Tu navegador no permite usar la ubicación. Elige una referencia."); return; }
+        if (!navigator.geolocation) { error("ubic", "Marca el punto en el mapa: tu navegador no permite usar la ubicación. También puedes elegir una referencia."); return; }
         $("ubic-estado").textContent = "Buscando tu ubicación…";
+        let respondio = false;
+        const sinRespuesta = () => { if (respondio) return; respondio = true; $("ubic-estado").textContent = ""; error("ubic", "Marca el punto en el mapa: no se pudo usar tu ubicación. También puedes elegir una referencia."); };
+        const limite = setTimeout(sinRespuesta, 10000); // por si el permiso queda sin responder
         navigator.geolocation.getCurrentPosition((p) => {
+          if (respondio) return; respondio = true; clearTimeout(limite);
           const pos = { lat: p.coords.latitude, lng: p.coords.longitude };
           if (CS.distancia(pos, CS.CAMPUS) > 1500) {
             $("ubic-estado").textContent = "";
             error("ubic", "Estás a más de 1,5 km del campus. Marca el lugar en el mapa o elige una referencia.");
           } else fijar(pos.lat, pos.lng, "gps");
-        }, () => { $("ubic-estado").textContent = ""; error("ubic", "No se pudo obtener tu ubicación. Marca el lugar en el mapa o elige una referencia."); },
+        }, () => { clearTimeout(limite); sinRespuesta(); },
         { enableHighAccuracy: true, timeout: 8000 });
       });
       $("rep-ref").addEventListener("change", () => { const ref = referenciaEscrita(); if (ref) fijar(ref.lat, ref.lng, "ref"); });
-      $("rep-tipos").addEventListener("change", () => { limpiarError("tipo"); revisarDuplicado(); });
+      $("rep-tipos").addEventListener("change", () => {
+        limpiarError("tipo"); revisarDuplicado();
+        $("desc-oblig").textContent = tipoSel() === "otro" ? "(obligatoria)" : "(opcional)";
+        if (tipoSel() !== "otro") limpiarError("desc");
+      });
       $("rep-sev").addEventListener("change", () => limpiarError("sev"));
       $("rep-foto").addEventListener("change", (e) => leerFoto(e.target.files[0]));
       $("rep-desc").addEventListener("input", (e) => {
         const n = 200 - e.target.value.length;
         $("desc-cuenta").textContent = n + (n === 1 ? " carácter restante" : " caracteres restantes");
+        if (e.target.value.trim()) limpiarError("desc");
       });
       $("dup-mismo").addEventListener("click", () => {
         const inc = r.dup.i;
