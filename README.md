@@ -1,0 +1,76 @@
+# CalleSegura
+
+Landing page responsive del proyecto **CalleSegura**, del curso HCI for UX Design (1ASI0784, UPC, ciclo 2026-20, NRC 15414).
+
+CalleSegura permite que estudiantes, docentes y personal operativo del campus UPC Monterrico consulten y reporten peligros en las calles cercanas: cierres u obras, tramos con poca iluminación, veredas dañadas, cruces sin semáforo, ciclovías obstruidas y vehículos mal estacionados. El personal de seguridad verifica, deriva y cierra esas incidencias desde un panel operativo.
+
+**Versión publicada:** _(se agrega al activar GitHub Pages)_
+
+## Cómo se usa
+
+Es una sola página en HTML, CSS y JavaScript sin dependencias de compilación. Se puede abrir con cualquier servidor estático, por ejemplo:
+
+```bash
+python -m http.server 8000
+```
+
+y luego visitar `http://localhost:8000`.
+
+El mapa usa [Leaflet 1.9.4](https://leafletjs.com/) con teselas de OpenStreetMap. Como no hay servidor, los reportes, las confirmaciones y los cambios de estado se guardan en el navegador (`localStorage`). El enlace «Restablecer datos de demostración» del pie de página vuelve al estado inicial.
+
+Para ver el modo del personal operativo, usa el botón **Personal operativo** de la cabecera.
+
+## Estructura
+
+```
+index.html          Página única con todas las secciones (navegación por anclas)
+css/estilos.css     Guía de estilos del capítulo IV, mobile first (375, 768, 1024 y 1440 px)
+js/datos.js         Incidencias, referencias y capas de demostración (coordenadas de OpenStreetMap)
+js/estado.js        Estado guardado en localStorage y utilidades
+js/mapa.js          Mapa de peligros, filtros, capas y lista
+js/reporte.js       Formulario de reporte, validación y aviso de duplicados
+js/rutas-geo.js     Geometría de las rutas a pie
+js/rutas.js         Comparación de rutas
+js/panel.js         Panel operativo, gestión de incidencias y relevo de turno
+js/app.js           Navegación, inicio, detalle de incidencia y mis reportes
+img/                Ícono del sitio
+```
+
+## Historias de usuario implementadas (30 HU core)
+
+| Sección | Historias de usuario |
+|---|---|
+| Inicio | HU-01 Conocer el propósito · HU-02 Resumen de incidencias activas |
+| Mapa de peligros | HU-06 Mapa con incidencias vigentes · HU-07 Filtrar por tipo · HU-08 Filtrar por estado y antigüedad · HU-09 Ver como lista · HU-11 Cruces con semáforo y ciclovías · HU-12 Tramos con poca iluminación |
+| Detalle de incidencia | HU-13 Ver el detalle · HU-14 Estado y línea de tiempo · HU-15 Confirmar que sigue ahí · HU-16 Indicar que ya no está |
+| Reportar un peligro | HU-17 Ubicación · HU-18 Tipo · HU-19 Fotografía · HU-20 Severidad y personas afectadas · HU-22 Aviso de posible duplicado · HU-23 Mensajes de validación · HU-24 Confirmación con código |
+| Rutas | HU-25 Comparar dos rutas · HU-26 Por qué una ruta tiene más riesgo |
+| Mis reportes | HU-33 Ver mis reportes y su estado · HU-34 Aviso cuando se resuelve |
+| Panel operativo | HU-36 Bandeja de incidencias · HU-37 Ordenar por severidad y recurrencia |
+| Gestión | HU-41 Verificar · HU-43 Derivar a un responsable · HU-44 Actualizar estado con nota · HU-45 Cerrar y notificar |
+| Relevo de turno | HU-46 Reportes activos al iniciar turno |
+
+También quedaron implementadas, fuera del conteo de las 30 HU core, la búsqueda de calles (HU-10), la descripción breve del reporte (HU-21) y la nota de relevo (HU-47).
+
+## Accesibilidad
+
+- Contraste AA en textos (≥ 4,5:1) y componentes (≥ 3:1), según la guía de estilos.
+- La severidad se distingue por forma (triángulo, rombo, círculo) además del color.
+- Enlace para saltar al contenido, estructura semántica con encabezados y regiones, y foco visible.
+- Todos los campos tienen etiqueta. Los errores se anuncian con un resumen enlazado y mensajes junto a cada campo.
+- Avisos en una región `aria-live`. La ubicación del reporte también se puede elegir con una lista, sin usar el mapa.
+- Áreas táctiles de 48 px en móvil y 44 px en escritorio. Se respeta `prefers-reduced-motion`.
+- Revisado con axe-core 4.10 (WCAG 2.2 AA).
+
+## Equipo
+
+| Integrante | Código | Rol |
+|---|---|---|
+| Lescano Luna, Jharinara Stefany | U202427114 | Líder del proyecto |
+| Sotelo Armas, Diana Alejandra | U20251H587 | UX Researcher |
+| García Sánchez, Daniel Miguel | U202511151 | Analista de producto |
+| Astudillo Oliva, Matheo Fabian Anthony | U202517618 | Diseñador UX/UI |
+| Silva Palomino, Jose Giomar | U20251B345 | Diseñador de interacción |
+| Fabian Villegas, Luis Miguel | U20251E028 | QA y usabilidad |
+
+Los datos de incidencias son ficticios y solo sirven para la demostración. Mapa © colaboradores de OpenStreetMap.
