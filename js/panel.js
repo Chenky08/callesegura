@@ -59,7 +59,7 @@
     const d = posibleDup(i);
     const cerrada = CS.cerrado(i.estado);
     const opciones = CS.ESTADOS.filter((e) => e !== "Reportado" && e !== "Resuelto")
-      .map((e) => '<option' + (e === i.estado ? " selected" : "") + ">" + e + "</option>").join("");
+      .map((e) => '<option value="' + e + '"' + (e === i.estado ? " selected" : "") + ">" + (e === "Derivado" ? "Derivado (enviar a la entidad responsable)" : e) + "</option>").join("");
     c.innerHTML =
       '<h1 id="t-gest">' + i.id + " · " + CS.esc(CS.TIPOS[i.tipo].nombre) + "</h1>" +
       '<div class="det-cab">' + CS.badgeSev(i.sev) + CS.badgeEstado(i.estado, i.responsable) + "</div>" +
@@ -81,7 +81,7 @@
           '<button type="button" class="btn btn-texto btn-bloque" id="btn-no-procede">No procede</button></section>' : "") +
         '<form class="tarjeta" id="form-estado" novalidate aria-labelledby="t-act"><h2 id="t-act">Actualizar estado</h2>' +
           '<div class="campo"><label for="g-estado">Estado</label><select id="g-estado">' + opciones + "</select></div>" +
-          '<div class="campo" id="campo-derivar"><label for="g-derivar">Derivar a</label><select id="g-derivar" aria-describedby="err-derivar"><option value="">Elige un responsable</option>' +
+          '<div class="campo" id="campo-derivar"><label for="g-derivar">Entidad responsable a la que se envía</label><select id="g-derivar" aria-describedby="err-derivar"><option value="">Elige un responsable</option>' +
             CS.RESPONSABLES.map((r) => "<option" + (r === i.responsable ? " selected" : "") + ">" + CS.esc(r) + "</option>").join("") + '</select><p class="err" id="err-derivar" hidden></p></div>' +
           '<div class="campo"><label for="g-nota">Nota (obligatoria)</label><textarea id="g-nota" rows="3" aria-describedby="err-gnota"></textarea><p class="err" id="err-gnota" hidden></p></div>' +
           '<button type="submit" class="btn btn-primario btn-bloque">Guardar cambio</button></form>' +

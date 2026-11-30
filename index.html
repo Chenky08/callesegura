@@ -63,6 +63,14 @@
       </div>
       <div class="banda">
         <div class="contenedor">
+          <!-- Mejora de la validación (T5, EH-01): acceso visible al estado de los reportes propios -->
+          <section class="tarjeta tus-reportes" aria-labelledby="t-tus">
+            <div class="titulo-fila">
+              <h2 id="t-tus"><svg class="ico" aria-hidden="true"><use href="#i-list"></use></svg> Tus reportes</h2>
+              <a class="btn btn-sec" href="#mis-reportes">Ver mis reportes</a>
+            </div>
+            <div id="tus-cuerpo"></div>
+          </section>
           <div class="titulo-fila">
             <h2 id="t-resumen">Incidencias activas ahora <span class="chip-cuenta" id="resumen-cuenta"></span></h2>
             <p class="texto-sec" id="resumen-hora"></p>

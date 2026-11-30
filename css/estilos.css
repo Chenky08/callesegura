@@ -444,3 +444,13 @@ body[data-modo="operativo"] .orden-primero { order: -1; }
 .btn-cerrar:hover { background: rgba(18, 48, 92, .1); }
 .vacio .btn { margin-top: 8px; }
 .sin-foto { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #CBD5E1; font-weight: 500; }
+
+/* Mejoras de la validación (sección 6.2.2): acceso a los reportes propios y ayuda sobre «Derivado» */
+.tus-reportes { margin-bottom: 2rem; border-color: #B8C9E6; }
+.tus-reportes .titulo-fila { align-items: center; }
+.tus-reportes h2 { display: flex; align-items: center; gap: 8px; }
+.tus-reportes h2 .ico { width: 22px; height: 22px; color: var(--azul); }
+.tus-reportes .lista-inc { margin: 8px 0 0; }
+.tus-reportes .alerta { margin-bottom: 8px; }
+.ayuda-estado { display: flex; gap: 10px; align-items: flex-start; background: var(--azul-suave); color: var(--marino); border-radius: var(--radio); padding: 12px 14px; margin: 12px 0 0; }
+.ayuda-estado .ico { flex: none; margin-top: 2px; color: var(--azul); }

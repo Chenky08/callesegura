@@ -15,6 +15,14 @@
     $("resumen-hora").textContent = "Actualizado " + CS.hora(Date.now()).replace("Hoy", "hoy");
     $("resumen-lista").innerHTML = act.slice(0, 3).map((i) => CS.itemInc(i)).join("") ||
       '<li class="vacio">No hay incidencias activas en este momento.</li>';
+    // Mejora de la validación (T5, EH-01): el último reporte propio y su estado, a la vista desde el inicio
+    const mis = CS.estado.mis.map(CS.buscar).filter(Boolean);
+    const nuevos = CS.estado.avisos.filter((a) => !a.leido).length;
+    $("tus-cuerpo").innerHTML = mis.length ?
+      (nuevos ? '<div class="alerta alerta-verde">' + CS.icono("i-check") + '<p class="alerta-t">' + (nuevos === 1 ? "Uno de tus reportes se resolvió" : nuevos + " de tus reportes se resolvieron") + "</p></div>" : "") +
+      '<p class="texto-sec">' + (mis.length === 1 ? "Tienes 1 reporte" : "Tienes " + mis.length + " reportes") + " desde este dispositivo. El más reciente:</p>" +
+      '<ul class="lista-inc">' + CS.itemInc(mis[0]) + "</ul>" :
+      '<p class="texto-sec">Cuando reportes un peligro, aquí verás su estado sin necesidad de un código.</p>';
   }
 
   /* ---------- Detalle de incidencia ---------- */
@@ -30,6 +38,8 @@
       '<h1 id="t-inc">' + CS.esc(CS.TIPOS[i.tipo].nombre) + '</h1>' +
       '<p class="texto-sec">' + i.id + (mia ? " · Reportado por ti" : "") + "</p>" +
       '<div class="det-cab">' + CS.badgeSev(i.sev) + CS.badgeEstado(i.estado, i.responsable) + "</div>" +
+      (i.estado === "Derivado" ? '<p class="ayuda-estado">' + CS.icono("i-info") + "<span><strong>¿Qué significa «Derivado»?</strong> El personal del campus envió el caso a la entidad que debe resolverlo" +
+        (i.responsable ? ": " + CS.esc(i.responsable) : "") + ". El seguimiento continúa en esta página y se te avisará cuando se resuelva.</span></p>" : "") +
       '<div class="det-layout"><div>' +
         '<div class="tarjeta det-info">' + CS.fotoHTML(i) + CS.datosHTML(i) + "</div>" +
         '<section class="tarjeta" aria-labelledby="t-linea-inc"><h2 id="t-linea-inc">Estado de atención</h2>' + CS.lineaHTML(i) + "</section>" +
