@@ -437,7 +437,8 @@ body[data-modo="operativo"] .orden-primero { order: -1; }
 }
 
 /* Correcciones de las pruebas de aceptación (ronda 1) */
-.item-inc.atenuada { opacity: .6; }
+.item-inc.atenuada { background: var(--fondo); border-style: dashed; border-color: var(--borde-fuerte); }
+.item-inc.atenuada .item-ico { opacity: .55; }
 .marcador.destacado svg { width: 42px; height: 42px; filter: drop-shadow(0 0 5px #F59E0B) drop-shadow(0 0 2px #F59E0B); }
 .btn-cerrar { margin-left: auto; align-self: flex-start; width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--marino); cursor: pointer; }
 .btn-cerrar:hover { background: rgba(18, 48, 92, .1); }
