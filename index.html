@@ -99,18 +99,18 @@
               <label for="filtro-estado">Estado</label>
               <select id="filtro-estado">
                 <option value="activos">Activos</option>
+                <option value="todos">Activos y resueltos</option>
                 <option value="Reportado">Reportado</option>
                 <option value="Verificado">Verificado</option>
                 <option value="En atención">En atención</option>
                 <option value="Derivado">Derivado</option>
-                <option value="Resuelto">Resuelto</option>
-                <option value="todos">Todos</option>
+                <option value="Resuelto">Solo resueltos</option>
               </select>
             </div>
             <div class="campo">
               <label for="filtro-edad">Antigüedad</label>
               <select id="filtro-edad">
-                <option value="1">Últimas 24 horas</option>
+                <option value="hoy">Hoy</option>
                 <option value="7" selected>Últimos 7 días</option>
                 <option value="30">Últimos 30 días</option>
                 <option value="0">Cualquier fecha</option>
@@ -124,8 +124,8 @@
             <label class="switch"><input type="checkbox" role="switch" id="capa-noche"><span class="pista" aria-hidden="true"></span>Vista nocturna</label>
           </fieldset>
           <div class="tabs" role="group" aria-label="Orden de la lista">
-            <button type="button" class="tab" data-orden="prioridad" aria-pressed="true">Lista (<span id="lista-n">0</span>)</button>
-            <button type="button" class="tab" data-orden="recientes" aria-pressed="false">Más recientes</button>
+            <button type="button" class="tab" data-orden="recientes" aria-pressed="true">Lista (<span id="lista-n">0</span>)</button>
+            <button type="button" class="tab" data-orden="prioridad" aria-pressed="false">Más graves</button>
             <button type="button" class="tab" data-orden="confirmadas" aria-pressed="false">Más confirmadas</button>
           </div>
           <p class="sr" id="lista-estado" role="status" aria-live="polite"></p>
@@ -134,8 +134,9 @@
         <div class="mapa-area">
           <div class="banner-info" id="banner-noche" hidden>
             <svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>
-            <div><button type="button" class="enlace-btn" id="btn-activar-noche">Activar vista nocturna</button>
+            <div class="crece"><button type="button" class="enlace-btn" id="btn-activar-noche">Activar vista nocturna</button>
             <p>Son más de las 6 p. m. Puedes ver los tramos con poca iluminación.</p></div>
+            <button type="button" class="btn-cerrar" id="btn-cerrar-noche" aria-label="Cerrar sugerencia"><svg class="ico" aria-hidden="true"><use href="#i-x"></use></svg></button>
           </div>
           <div id="mapa-principal" class="mapa" role="region" aria-label="Mapa de incidencias alrededor del campus. La misma información está en la lista."></div>
           <div class="leyenda" aria-label="Leyenda del mapa">
@@ -222,8 +223,9 @@
               <div id="foto-prev" class="foto-prev" hidden></div>
               <p class="err" id="err-foto" hidden></p>
 
-              <h2 class="h-paso mt"><span class="num">5.</span> <label for="rep-desc">Descripción (opcional)</label></h2>
-              <textarea id="rep-desc" rows="3" maxlength="200" aria-describedby="desc-cuenta" placeholder="Ej.: Los árboles tapan la luminaria y no se ve el desnivel."></textarea>
+              <h2 class="h-paso mt"><span class="num">5.</span> <label for="rep-desc">Descripción <span id="desc-oblig">(opcional)</span></label></h2>
+              <textarea id="rep-desc" rows="3" maxlength="200" aria-describedby="desc-cuenta err-desc" placeholder="Ej.: Los árboles tapan la luminaria y no se ve el desnivel."></textarea>
+              <p class="err" id="err-desc" hidden></p>
               <p class="texto-sec" id="desc-cuenta">200 caracteres restantes</p>
             </div>
           </div>
@@ -372,7 +374,7 @@
     <section class="vista" id="vista-restringido" aria-labelledby="t-restr" hidden>
       <div class="contenedor pagina angosta">
         <div class="tarjeta centro">
-          <h1 id="t-restr">Sección del personal operativo</h1>
+          <h1 id="t-restr">Esta sección es solo para personal operativo</h1>
           <p>El panel y el relevo de turno son para el personal de seguridad y servicios del campus. En esta versión de demostración puedes entrar sin cuenta.</p>
           <button type="button" class="btn btn-primario" id="btn-entrar-op">Entrar como personal operativo</button>
         </div>

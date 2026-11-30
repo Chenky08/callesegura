@@ -2,7 +2,7 @@
    No hay servidor: los datos se guardan en el navegador (localStorage) para que la demo
    conserve los reportes, confirmaciones y cambios de estado entre visitas. */
 (function () {
-  const CLAVE = "callesegura.v1";
+  const CLAVE = "callesegura.v2";
 
   function sembrar() {
     const ahora = Date.now();
@@ -19,6 +19,7 @@
       votos: {},
       notas: CS.NOTAS_RELEVO.map((n) => ({ autor: n.autor, turno: n.turno, texto: n.texto, fecha: min(n.min) })),
       relevoRecibido: false,
+      relevoFecha: null,
       modo: "ciudadano",
       correlativo: 151
     };
@@ -77,22 +78,31 @@
     return dia + ", " + h + ":" + m + " " + suf;
   };
 
-  CS.activas = function () { return CS.estado.incidencias.filter((i) => i.estado !== "Resuelto"); };
+  CS.cerrado = function (e) { return e === "Resuelto" || e === "Descartado"; };
+  CS.activas = function () { return CS.estado.incidencias.filter((i) => !CS.cerrado(i.estado)); };
+  /* Voto de la persona en este dispositivo: solo cuenta si fue hoy */
+  CS.votoHoy = function (id) {
+    const v = CS.estado.votos[id];
+    if (!v) return null;
+    if (typeof v === "string") return v;
+    return v.dia === new Date().toDateString() ? v.tipo : null;
+  };
   CS.buscar = function (id) { return CS.estado.incidencias.find((i) => i.id === id); };
 
   CS.claseEstado = function (e) {
-    return { "Reportado": "est-reportado", "Verificado": "est-verificado", "En atención": "est-atencion", "Derivado": "est-derivado", "Resuelto": "est-resuelto" }[e] || "";
+    return { "Reportado": "est-reportado", "Verificado": "est-verificado", "En atención": "est-atencion", "Derivado": "est-derivado", "Resuelto": "est-resuelto", "Descartado": "est-derivado" }[e] || "";
   };
   CS.iconoEstado = function (e) {
-    return { "Reportado": "i-send", "Verificado": "i-eye", "En atención": "i-clock", "Derivado": "i-arrow", "Resuelto": "i-check" }[e] || "i-info";
+    return { "Reportado": "i-send", "Verificado": "i-eye", "En atención": "i-clock", "Derivado": "i-arrow", "Resuelto": "i-check", "Descartado": "i-x" }[e] || "i-info";
   };
 
   CS.icono = function (id, clase) {
     return '<svg class="ico ' + (clase || "") + '" aria-hidden="true" focusable="false"><use href="#' + id + '"></use></svg>';
   };
 
-  CS.badgeEstado = function (e) {
-    return '<span class="badge ' + CS.claseEstado(e) + '">' + CS.icono(CS.iconoEstado(e)) + CS.esc(e) + "</span>";
+  CS.badgeEstado = function (e, responsable) {
+    const txt = e === "Derivado" && responsable ? "Derivado a " + responsable : e;
+    return '<span class="badge ' + CS.claseEstado(e) + '">' + CS.icono(CS.iconoEstado(e)) + CS.esc(txt) + "</span>";
   };
   CS.badgeSev = function (s) {
     const ic = s === "alta" ? "i-alert" : "i-info";

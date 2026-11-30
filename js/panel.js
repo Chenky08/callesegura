@@ -27,7 +27,7 @@
         "<div><p class=\"item-t\">" + i.id + " · " + CS.esc(CS.TIPOS[i.tipo].nombre) + '</p><p class="item-sub">' + CS.esc(i.ref) + " · " + CS.hace(i.fecha) + " · " +
         i.conf + (i.conf === 1 ? " confirmación" : " confirmaciones") + "</p>" +
         (d ? '<span class="etiqueta">Posible duplicado de ' + d.id + "</span> " : "") +
-        (i.yaNoEsta ? '<span class="etiqueta">Posiblemente resuelta (' + i.yaNoEsta + ")</span>" : "") + "</div>" +
+        (i.yaNoEsta >= 3 ? '<span class="etiqueta">Posiblemente resuelta (' + i.yaNoEsta + " personas indicaron que ya no está)</span>" : "") + "</div>" +
         '<div class="band-acc">' + CS.badgeEstado(i.estado) + '<a class="btn btn-texto" href="#gestion/' + i.id + '">Gestionar<span class="sr"> ' + i.id + "</span></a></div></li>";
     }).join("") : '<li class="vacio">No hay incidencias activas.</li>';
   }
@@ -57,22 +57,26 @@
     const c = $("gest-cuerpo");
     if (!i) { c.innerHTML = '<h1 id="t-gest">No encontramos la incidencia ' + CS.esc(id) + "</h1>"; return; }
     const d = posibleDup(i);
-    const cerrada = i.estado === "Resuelto";
+    const cerrada = CS.cerrado(i.estado);
     const opciones = CS.ESTADOS.filter((e) => e !== "Reportado" && e !== "Resuelto")
       .map((e) => '<option' + (e === i.estado ? " selected" : "") + ">" + e + "</option>").join("");
     c.innerHTML =
       '<h1 id="t-gest">' + i.id + " · " + CS.esc(CS.TIPOS[i.tipo].nombre) + "</h1>" +
-      '<div class="det-cab">' + CS.badgeSev(i.sev) + CS.badgeEstado(i.estado) + (i.responsable ? '<span class="badge est-derivado">' + CS.esc(i.responsable) + "</span>" : "") + "</div>" +
+      '<div class="det-cab">' + CS.badgeSev(i.sev) + CS.badgeEstado(i.estado, i.responsable) + "</div>" +
       '<div class="gest-layout"><div>' +
         '<div class="tarjeta det-info">' + fotoHTML(i) + datosHTML(i) + "</div>" +
         (d ? '<div class="tarjeta"><div class="alerta alerta-ambar">' + CS.icono("i-alert") + '<div><p class="alerta-t">Posible duplicado</p><p>' + d.id + " · " +
           CS.esc(CS.TIPOS[d.tipo].nombre) + " · a " + Math.round(CS.distancia(d, i)) + " m · enviado " + CS.hace(d.fecha) + '</p></div></div><a class="enlace" href="#gestion/' + d.id + '">Revisar ' + d.id + "</a></div>" : "") +
         '<section class="tarjeta" aria-labelledby="t-linea"><h2 id="t-linea">Línea de tiempo</h2>' + lineaHTML(i) + "</section>" +
       "</div><div>" +
-        (cerrada ? '<div class="tarjeta"><div class="alerta alerta-verde">' + CS.icono("i-check") + '<div><p class="alerta-t">Incidencia cerrada</p><p>Se avisó a las personas que la reportaron o confirmaron.</p></div></div></div>' :
+        (cerrada ? '<div class="tarjeta"><div class="alerta alerta-verde">' + CS.icono("i-check") + '<div><p class="alerta-t">' + (i.estado === "Descartado" ? "Incidencia descartada" : "Incidencia cerrada") + '</p><p>' +
+          (i.estado === "Descartado" ? "No se muestra en el mapa." : "Se avisó a las personas que la reportaron o confirmaron.") + "</p></div></div></div>" +
+          '<form class="tarjeta" id="form-reabrir" novalidate aria-labelledby="t-reabrir"><h2 id="t-reabrir">Reabrir incidencia</h2><p class="texto-sec">Úsalo si alguien indica que el peligro continúa.</p>' +
+          '<div class="campo"><label for="r-nota">Motivo (obligatorio)</label><textarea id="r-nota" rows="2" aria-describedby="err-rnota"></textarea><p class="err" id="err-rnota" hidden></p></div>' +
+          '<button type="submit" class="btn btn-sec btn-bloque">Reabrir</button></form>' :
         (i.estado === "Reportado" ?
           '<section class="tarjeta" aria-labelledby="t-ver"><h2 id="t-ver">Verificar en el lugar</h2><p class="texto-sec">Confirma que el peligro existe antes de derivarlo o atenderlo.</p>' +
-          '<div class="campo"><label for="ver-nota">Nota de verificación (opcional)</label><input id="ver-nota" placeholder="Ej.: Se comprobó en el lugar"></div>' +
+          '<div class="campo"><label for="ver-nota">Nota de verificación o motivo</label><input id="ver-nota" placeholder="Ej.: Se comprobó en el lugar" aria-describedby="err-vnota"><p class="err" id="err-vnota" hidden></p></div>' +
           '<button type="button" class="btn btn-primario btn-bloque" id="btn-verificar">Marcar como verificada</button>' +
           '<button type="button" class="btn btn-texto btn-bloque" id="btn-no-procede">No procede</button></section>' : "") +
         '<form class="tarjeta" id="form-estado" novalidate aria-labelledby="t-act"><h2 id="t-act">Actualizar estado</h2>' +
@@ -87,7 +91,16 @@
           '<button type="submit" class="btn btn-primario btn-bloque">Cerrar y notificar</button></form>') +
       "</div></div>";
 
-    if (cerrada) return;
+    if (cerrada) {   // HU-45: reabrir
+      $("form-reabrir").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nota = $("r-nota").value.trim();
+        if (!nota) { $("err-rnota").textContent = "Indica por qué se reabre."; $("err-rnota").hidden = false; $("r-nota").setAttribute("aria-invalid", "true"); $("r-nota").focus(); return; }
+        i.estado = "En atención"; CS.agregarLinea(i, "En atención", AGENTE, "Reabierta: " + nota);
+        CS.guardar(); CS.vistaGestion(id); CS.avisar(i.id + " se reabrió y está en atención.", "ok"); $("t-gest").focus();
+      });
+      return;
+    }
     const selEstado = $("g-estado"), campoDer = $("campo-derivar");
     const toggle = () => { campoDer.hidden = selEstado.value !== "Derivado"; };
     selEstado.addEventListener("change", toggle); toggle();
@@ -98,8 +111,11 @@
         i.estado = "Verificado"; CS.agregarLinea(i, "Verificado", AGENTE, $("ver-nota").value.trim() || "Se comprobó en el lugar.");
         CS.guardar(); CS.vistaGestion(id); CS.avisar(i.id + " quedó verificada.", "ok"); $("t-gest").focus();
       });
-      $("btn-no-procede").addEventListener("click", () => {
-        cerrar(i, "No procede: no se encontró el peligro en el lugar.");
+      $("btn-no-procede").addEventListener("click", () => {   // HU-41: descartar con motivo
+        const motivo = $("ver-nota").value.trim();
+        if (!motivo) { $("err-vnota").textContent = "Escribe el motivo para descartarla."; $("err-vnota").hidden = false; $("ver-nota").setAttribute("aria-invalid", "true"); $("ver-nota").focus(); return; }
+        i.estado = "Descartado"; CS.agregarLinea(i, "Descartado", AGENTE, "No procede: " + motivo);
+        CS.guardar(); CS.vistaGestion(id); CS.avisar(i.id + " se descartó y ya no se muestra en el mapa.", "ok"); $("t-gest").focus();
       });
     }
 
@@ -109,7 +125,7 @@
       ["err-derivar", "err-gnota"].forEach((x) => { $(x).hidden = true; });
       $("g-nota").removeAttribute("aria-invalid"); $("g-derivar").removeAttribute("aria-invalid");
       if (selEstado.value === "Derivado" && !$("g-derivar").value) {
-        $("err-derivar").textContent = "Elige a quién se deriva."; $("err-derivar").hidden = false; $("g-derivar").setAttribute("aria-invalid", "true"); ok = false;
+        $("err-derivar").textContent = "Elige un responsable."; $("err-derivar").hidden = false; $("g-derivar").setAttribute("aria-invalid", "true"); ok = false;
       }
       if (!nota) { $("err-gnota").textContent = "Describe qué se hizo."; $("err-gnota").hidden = false; $("g-nota").setAttribute("aria-invalid", "true"); ok = false; }
       if (!ok) { (document.querySelector('#form-estado [aria-invalid="true"]') || $("g-nota")).focus(); return; }
@@ -141,7 +157,7 @@
 
   function fotoHTML(i) {
     return '<div class="det-foto">' + (i.foto ? '<img src="' + i.foto + '" alt="Foto adjunta al reporte de ' + CS.esc(CS.TIPOS[i.tipo].nombre.toLowerCase()) + ' en ' + CS.esc(i.ref) + '">' :
-      '<span>' + CS.icono(CS.TIPOS[i.tipo].icono, "ico-lg") + '<span class="sr">Sin foto adjunta</span></span>') + "</div>";
+      '<span class="sin-foto">' + CS.icono(CS.TIPOS[i.tipo].icono, "ico-lg") + "<span>Sin fotografía</span></span>") + "</div>";
   }
   function datosHTML(i) {
     return '<ul class="datos">' +
@@ -167,7 +183,7 @@
         '</p><span class="item-meta">' + CS.badgeEstado(i.estado) + "<span>Última nota: " + CS.esc(ul.nota || "pendiente de verificar") + "</span></span></a></li>";
     }).join("");
     $("notas-lista").innerHTML = n.slice(1).map((x) => '<li><p class="texto-sec">' + CS.hora(x.fecha) + " · " + CS.esc(x.autor) + "</p><p>" + CS.esc(x.texto) + "</p></li>").join("");
-    $("relevo-estado").textContent = CS.estado.relevoRecibido ? "Relevo recibido. Ya estás a cargo de estas incidencias." : "";
+    $("relevo-estado").textContent = CS.estado.relevoRecibido ? "Relevo recibido por J. Cortés (" + CS.hora(CS.estado.relevoFecha || Date.now()) + "). Ya estás a cargo de estas incidencias." : "";
     $("btn-relevo").disabled = !!CS.estado.relevoRecibido;
   }
 
@@ -175,7 +191,7 @@
     if (!listoRelevo) {
       listoRelevo = true;
       $("btn-relevo").addEventListener("click", () => {
-        CS.estado.relevoRecibido = true; CS.guardar(); pintarRelevo();
+        CS.estado.relevoRecibido = true; CS.estado.relevoFecha = Date.now(); CS.guardar(); pintarRelevo();
         CS.avisar("Relevo recibido. Tienes " + CS.activas().length + " incidencias activas a tu cargo.", "ok");
       });
       $("nota-texto").addEventListener("input", (e) => { $("nota-cuenta").textContent = (300 - e.target.value.length) + " caracteres restantes"; });
