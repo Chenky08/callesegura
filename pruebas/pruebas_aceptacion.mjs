@@ -170,10 +170,25 @@ for (let k = 0; k < 40 && !ws; k++) {
 }
 await new Promise((r) => ws.addEventListener("open", r));
 let n = 0; const pend = new Map(); const ev = [];
-ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } else if (d.method) ev.push(d.method); });
-const cdp = (method, params = {}) => new Promise((r) => { const id = ++n; pend.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+ws.addEventListener("message", (m) => {
+  const d = JSON.parse(m.data);
+  if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); }
+  else if (d.method) {
+    ev.push(d.method);
+    // un diálogo nativo (alert/confirm) bloquea la página: se acepta para que la prueba continúe
+    if (d.method === "Page.javascriptDialogOpening") ws.send(JSON.stringify({ id: ++n, method: "Page.handleJavaScriptDialog", params: { accept: true } }));
+  }
+});
+// cada orden al navegador tiene un tiempo límite, para que una página colgada no detenga toda la ronda
+const cdp = (method, params = {}, ms = 45000) => new Promise((r) => {
+  const id = ++n;
+  const t = setTimeout(() => { pend.delete(id); r({ error: { message: `Sin respuesta de ${method} en ${ms / 1000} s` } }); }, ms);
+  pend.set(id, (d) => { clearTimeout(t); r(d); });
+  ws.send(JSON.stringify({ id, method, params }));
+});
 const evalua = async (js) => {
   const r = await cdp("Runtime.evaluate", { expression: `(async()=>{${AUX}${js}})()`, awaitPromise: true, returnByValue: true });
+  if (r.error || !r.result) return { ok: false, obtenido: "Error al ejecutar la prueba: " + (r.error?.message || "sin resultado") };
   if (r.result.exceptionDetails) return { ok: false, obtenido: "Error al ejecutar la prueba: " + (r.result.exceptionDetails.exception?.description || "").split("\n")[0] };
   return r.result.result.value;
 };
@@ -188,7 +203,7 @@ for (const [id, hu, esc, accion, esperado, prep, ruta, cuerpo, opc = {}] of P) {
   for (const [nombre, vp] of Object.entries(VP)) {
     await cdp("Emulation.setDeviceMetricsOverride", vp);
     if (scriptHora) { await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: scriptHora }); scriptHora = null; }
-    if (opc.hora) scriptHora = (await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `Date.prototype.getHours=function(){return ${opc.hora};};` })).result.identifier;
+    if (opc.hora) scriptHora = (await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `Date.prototype.getHours=function(){return ${opc.hora};};` })).result?.identifier;
     await cdp("Browser.resetPermissions");
     await cdp("Emulation.clearGeolocationOverride");
     if (opc.geo === false) {
@@ -210,13 +225,15 @@ for (const [id, hu, esc, accion, esperado, prep, ruta, cuerpo, opc = {}] of P) {
     const res = await evalua(cuerpo);
     await dormir(200);
     const shot = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 70 });
-    writeFileSync(path.join(EVID, `${id}_${nombre}.jpg`), Buffer.from(shot.result.data, "base64"));
+    if (shot.result) writeFileSync(path.join(EVID, `${id}_${nombre}.jpg`), Buffer.from(shot.result.data, "base64"));
     fila.resultados[nombre] = res;
   }
   fila.estado = Object.values(fila.resultados).every((x) => x && x.ok) ? "Cumple" : "No cumple";
   salida.push(fila);
   console.log(id, hu, fila.estado, "|", fila.resultados.escritorio?.obtenido);
+  guardar(); // resultados parciales después de cada caso
 }
-writeFileSync(path.join(DIR, `resultados_${RONDA}.json`), JSON.stringify({ ronda: RONDA, fecha: new Date().toISOString(), url: BASE, pruebas: salida }, null, 1));
+function guardar() { writeFileSync(path.join(DIR, `resultados_${RONDA}.json`), JSON.stringify({ ronda: RONDA, fecha: new Date().toISOString(), url: BASE, pruebas: salida }, null, 1)); }
+guardar();
 ws.close(); edge.kill(); await dormir(400);
 try { rmSync(perfil, { recursive: true, force: true }); } catch {}
