@@ -4,7 +4,9 @@ Landing page responsive del proyecto **CalleSegura**, del curso HCI for UX Desig
 
 CalleSegura permite que estudiantes, docentes y personal operativo del campus UPC Monterrico consulten y reporten peligros en las calles cercanas: cierres u obras, tramos con poca iluminación, veredas dañadas, cruces sin semáforo, ciclovías obstruidas y vehículos mal estacionados. El personal de seguridad verifica, deriva y cierra esas incidencias desde un panel operativo.
 
-**Versión publicada:** _(se agrega al activar GitHub Pages)_
+**Versión publicada:** https://chenky08.github.io/callesegura/
+
+**Repositorio:** https://github.com/Chenky08/callesegura
 
 ## Cómo se usa
 
