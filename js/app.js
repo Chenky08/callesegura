@@ -44,7 +44,7 @@
         '<div class="tarjeta det-info">' + CS.fotoHTML(i) + CS.datosHTML(i) + "</div>" +
         '<section class="tarjeta" aria-labelledby="t-linea-inc"><h2 id="t-linea-inc">Estado de atención</h2>' + CS.lineaHTML(i) + "</section>" +
       "</div><div>" +
-        (activa ? '<section class="tarjeta comunidad" aria-labelledby="t-conf"><h2 id="t-conf">Confirmación comunitaria</h2>' +
+        (activa ? '<section class="tarjeta comunidad" aria-labelledby="t-conf"><h2 id="t-conf" tabindex="-1">Confirmación comunitaria</h2>' +
           '<p class="texto-sec">' + i.conf + (i.conf === 1 ? " persona confirmó" : " personas confirmaron") + " este peligro" +
           (i.yaNoEsta ? " · " + i.yaNoEsta + (i.yaNoEsta === 1 ? " indicó" : " indicaron") + " que ya no está" : "") + ".</p>" +
           (voto ? '<p class="ok-txt" id="voto-msg" role="status">' + (voto === "sigue" ? "Gracias por confirmar." : "Gracias, lo revisará el personal.") + "</p>" +

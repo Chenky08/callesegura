@@ -28,7 +28,7 @@
         i.conf + (i.conf === 1 ? " confirmación" : " confirmaciones") + "</p>" +
         (d ? '<span class="etiqueta">Posible duplicado de ' + d.id + "</span> " : "") +
         (i.yaNoEsta >= 3 ? '<span class="etiqueta">Posiblemente resuelta (' + i.yaNoEsta + " personas indicaron que ya no está)</span>" : "") + "</div>" +
-        '<div class="band-acc">' + CS.badgeEstado(i.estado) + '<a class="btn btn-texto" href="#gestion/' + i.id + '">Gestionar<span class="sr"> ' + i.id + "</span></a></div></li>";
+        '<div class="band-acc">' + CS.badgeEstado(i.estado, i.responsable) + '<a class="btn btn-texto" href="#gestion/' + i.id + '">Gestionar<span class="sr"> ' + i.id + "</span></a></div></li>";
     }).join("") : '<li class="vacio">No hay incidencias activas.</li>';
   }
 
@@ -180,7 +180,7 @@
       const ul = i.linea[i.linea.length - 1];
       return '<li><a class="item-inc" href="#gestion/' + i.id + '"><span class="item-ico sev-' + i.sev + '">' + CS.icono(CS.TIPOS[i.tipo].icono) + "</span>" +
         '<p class="item-t">' + CS.esc(CS.TIPOS[i.tipo].nombre) + " · " + i.id + '</p><p class="item-sub">' + CS.esc(i.ref) + " · " + CS.hace(i.fecha) +
-        '</p><span class="item-meta">' + CS.badgeEstado(i.estado) + "<span>Última nota: " + CS.esc(ul.nota || "pendiente de verificar") + "</span></span></a></li>";
+        '</p><span class="item-meta">' + CS.badgeEstado(i.estado, i.responsable) + "<span>Última nota: " + CS.esc(ul.nota || "pendiente de verificar") + "</span></span></a></li>";
     }).join("");
     $("notas-lista").innerHTML = n.slice(1).map((x) => '<li><p class="texto-sec">' + CS.hora(x.fecha) + " · " + CS.esc(x.autor) + "</p><p>" + CS.esc(x.texto) + "</p></li>").join("");
     $("relevo-estado").textContent = CS.estado.relevoRecibido ? "Relevo recibido por J. Cortés (" + CS.hora(CS.estado.relevoFecha || Date.now()) + "). Ya estás a cargo de estas incidencias." : "";

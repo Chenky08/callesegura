@@ -2,7 +2,7 @@
 (function () {
   const MAX_FOTO = 5 * 1024 * 1024;
   const RADIO_DUP = 50; // metros: mismo tipo a menos de 50 m se considera posible duplicado (HU-22)
-  let mapa, marca, listo = false;
+  let mapa, marca, listo = false, refAuto = "";
   const r = { pos: null, foto: null, dup: null, decisionDup: null };
 
   const $ = (id) => document.getElementById(id);
@@ -24,7 +24,11 @@
       .addTo(mapa).on("dragend", (e) => { const p = e.target.getLatLng(); fijar(p.lat, p.lng, "mapa"); });
     mapa.setView([lat, lng], Math.max(mapa.getZoom(), 17));
     const cerca = CS.REFERENCIAS.map((x) => ({ x: x, d: CS.distancia(r.pos, x) })).sort((a, b) => a.d - b.d)[0];
-    if (origen !== "ref" && cerca && cerca.d < 120 && !$("rep-ref").value) $("rep-ref").value = cerca.x.nombre;
+    if (origen === "ref") refAuto = "";
+    else if (!$("rep-ref").value || $("rep-ref").value === refAuto) { // solo se reemplaza lo que se completó solo
+      refAuto = cerca && cerca.d < 120 ? cerca.x.nombre : "";
+      $("rep-ref").value = refAuto;
+    }
     $("ubic-estado").textContent = "Lugar marcado" + (cerca ? " cerca de " + cerca.x.nombre : "") + ".";
     limpiarError("ubic");
     revisarDuplicado();
@@ -81,6 +85,7 @@
         $("foto-prev").hidden = false;
         $("quitar-foto").onclick = () => { r.foto = null; $("rep-foto").value = ""; $("foto-prev").hidden = true; $("rep-foto").focus(); };
       };
+      img.onerror = () => { error("foto", "No se pudo abrir la imagen. Prueba con otra foto JPG o PNG."); $("rep-foto").value = ""; };
       img.src = lector.result;
     };
     lector.readAsDataURL(file);
@@ -140,7 +145,7 @@
 
   function reiniciar() {
     $("form-reporte").reset();
-    r.pos = null; r.foto = null; r.dup = null; r.decisionDup = null;
+    r.pos = null; r.foto = null; r.dup = null; r.decisionDup = null; refAuto = "";
     if (marca) { marca.remove(); marca = null; }
     $("foto-prev").hidden = true; $("dup-aviso").hidden = true; $("dup-acciones").hidden = true; $("rep-errores").hidden = true;
     ["ubic", "tipo", "sev", "foto", "dup", "desc"].forEach(limpiarError);
@@ -185,7 +190,7 @@
       });
       $("dup-mismo").addEventListener("click", () => {
         const inc = r.dup.i;
-        if (!CS.estado.votos[inc.id]) { inc.conf += 1; CS.estado.votos[inc.id] = "sigue"; }
+        if (!CS.votoHoy(inc.id)) { inc.conf += 1; CS.estado.votos[inc.id] = { tipo: "sigue", dia: new Date().toDateString() }; }
         CS.guardar();
         reiniciar();
         CS.avisar("Gracias. Sumaste una confirmación al reporte " + inc.id + ".", "ok");
