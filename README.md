@@ -56,7 +56,7 @@ También quedaron implementadas, fuera del conteo de las 30 HU core, la búsqued
 
 ## Mejoras después de la validación
 
-La validación con usuarios y la evaluación heurística mostraron dos problemas de prioridad alta, que se corrigieron en el commit 0483bd8:
+La validación con usuarios y la evaluación heurística mostraron dos problemas de prioridad alta, que se corrigieron en el commit 07006ad:
 
 - El inicio muestra la tarjeta «Tus reportes», con el último reporte del dispositivo, su estado y un aviso si alguno se resolvió (tarea T5 y problema EH-01).
 - El detalle de una incidencia derivada explica qué significa «Derivado» y a qué entidad se envió el caso. En la gestión, la opción se llama «Derivado (enviar a la entidad responsable)» (tarea O3 y problema EH-03).
