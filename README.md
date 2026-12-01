@@ -84,6 +84,17 @@ La validación con usuarios y la evaluación heurística mostraron dos problemas
 
 Los datos de incidencias son ficticios y solo sirven para la demostración. Mapa © colaboradores de OpenStreetMap.
 
+## Contribuciones
+
+Cada integrante describe aquí su aporte al proyecto.
+
+- Jharinara Lescano: (por completar)
+- Diana Sotelo: (por completar)
+- Daniel García: (por completar)
+- Matheo Astudillo: (por completar)
+- Jose Silva: (por completar)
+- Luis Fabian: (por completar)
+
 ## Pruebas
 
 La carpeta `pruebas/` contiene las pruebas de aceptación y la auditoría de accesibilidad que se ejecutaron sobre la versión publicada:
