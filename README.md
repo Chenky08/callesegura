@@ -91,7 +91,7 @@ Cada integrante describe aquí su aporte al proyecto.
 - Jharinara Lescano: (por completar)
 - Diana Sotelo: (por completar)
 - Daniel García: (por completar)
-- Matheo Astudillo: (por completar)
+- Matheo Astudillo: estructura HTML y estilos responsive según la guía de estilos, detalle de incidencia (HU-13 a HU-16) y modo del personal operativo (HU-36 a HU-46). Publiqué la landing en GitHub Pages, apliqué las correcciones de las pruebas de aceptación y las mejoras de la validación, y participé en la evaluación heurística.
 - Jose Silva: (por completar)
 - Luis Fabian: (por completar)
 
