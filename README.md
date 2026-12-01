@@ -89,7 +89,7 @@ Los datos de incidencias son ficticios y solo sirven para la demostración. Mapa
 Cada integrante describe aquí su aporte al proyecto.
 
 - Jharinara Lescano: (por completar)
-- Diana Sotelo: (por completar)
+- Diana Sotelo: Organicé la investigación de usuarios, la segmentación y el análisis de hallazgos e insights que dieron origen a las historias de usuario. Validé que los flujos de reporte, confirmación comunitaria y consulta de rutas en la landing respondieran a las necesidades reales identificadas en las entrevistas y pruebas con usuarios.
 - Daniel García: Analicé los requerimientos a partir de los hallazgos de las entrevistas y participé en la redacción de las historias de usuario con sus criterios de aceptación y escenarios Gherkin. Prioricé el Product Backlog y ayudé a seleccionar las 30 HU núcleo de la landing a partir del ciclo del aviso (consultar, reportar, confirmar, gestionar y cerrar una incidencia). Mantuve la trazabilidad entre oportunidades, historias de usuario y pantallas, y verifiqué que cada sección de la landing correspondiera a las HU de la tabla de este README.
 - Matheo Astudillo: estructura HTML y estilos responsive según la guía de estilos, detalle de incidencia (HU-13 a HU-16) y modo del personal operativo (HU-36 a HU-46). Publiqué la landing en GitHub Pages, apliqué las correcciones de las pruebas de aceptación y las mejoras de la validación, y participé en la evaluación heurística.
 - Jose Silva: Estructuré la lógica modular en JavaScript (gestión de estado, manipulación del DOM, flujos de interacción y validaciones), analicé los requisitos funcionales/Gherkin y ejecuté pruebas automatizadas de aceptación y accesibilidad para verificar el cumplimiento de las especificaciones.  
