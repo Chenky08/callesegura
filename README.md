@@ -90,7 +90,7 @@ Cada integrante describe aquí su aporte al proyecto.
 
 - Jharinara Lescano: (por completar)
 - Diana Sotelo: (por completar)
-- Daniel García: (por completar)
+- Daniel García: Analicé los requerimientos a partir de los hallazgos de las entrevistas y participé en la redacción de las historias de usuario con sus criterios de aceptación y escenarios Gherkin. Prioricé el Product Backlog y ayudé a seleccionar las 30 HU núcleo de la landing a partir del ciclo del aviso (consultar, reportar, confirmar, gestionar y cerrar una incidencia). Mantuve la trazabilidad entre oportunidades, historias de usuario y pantallas, y verifiqué que cada sección de la landing correspondiera a las HU de la tabla de este README.
 - Matheo Astudillo: estructura HTML y estilos responsive según la guía de estilos, detalle de incidencia (HU-13 a HU-16) y modo del personal operativo (HU-36 a HU-46). Publiqué la landing en GitHub Pages, apliqué las correcciones de las pruebas de aceptación y las mejoras de la validación, y participé en la evaluación heurística.
 - Jose Silva: Estructuré la lógica modular en JavaScript (gestión de estado, manipulación del DOM, flujos de interacción y validaciones), analicé los requisitos funcionales/Gherkin y ejecuté pruebas automatizadas de aceptación y accesibilidad para verificar el cumplimiento de las especificaciones.  
 - Luis Fabian: (por completar)
