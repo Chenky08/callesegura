@@ -36,6 +36,7 @@ js/rutas.js         Comparación de rutas
 js/panel.js         Panel operativo, gestión de incidencias y relevo de turno
 js/app.js           Navegación, inicio, detalle de incidencia y mis reportes
 img/                Ícono del sitio
+pruebas/            Pruebas de aceptación, auditoría de accesibilidad y sus resultados
 ```
 
 ## Historias de usuario implementadas (30 HU core)
@@ -112,7 +113,7 @@ Los datos de incidencias son ficticios y solo sirven para la demostración. Mapa
 
 Cada integrante describe aquí su aporte al proyecto.
 
-- Jharinara Lescano: (por completar)
+- Jharinara Lescano: Lideré el proyecto: coordiné al equipo y el reparto de tareas entre los seis integrantes, di seguimiento a los entregables del curso y revisé que la landing, el Product Backlog y la documentación se mantuvieran coherentes entre sí antes de cada entrega.
 - Diana Sotelo: Organicé la investigación de usuarios, la segmentación y el análisis de hallazgos e insights que dieron origen a las historias de usuario. Validé que los flujos de reporte, confirmación comunitaria y consulta de rutas en la landing respondieran a las necesidades reales identificadas en las entrevistas y pruebas con usuarios.
 - Daniel García: Analicé los requerimientos a partir de los hallazgos de las entrevistas y participé en la redacción de las historias de usuario con sus criterios de aceptación y escenarios Gherkin. Prioricé el Product Backlog y ayudé a seleccionar las 30 HU núcleo de la landing a partir del ciclo del aviso (consultar, reportar, confirmar, gestionar y cerrar una incidencia). Mantuve la trazabilidad entre oportunidades, historias de usuario y pantallas, y verifiqué que cada sección de la landing correspondiera a las HU de la tabla de este README.
 - Matheo Astudillo: estructura HTML y estilos responsive según la guía de estilos, detalle de incidencia (HU-13 a HU-16) y modo del personal operativo (HU-36 a HU-46). Publiqué la landing en GitHub Pages, apliqué las correcciones de las pruebas de aceptación y las mejoras de la validación, y participé en la evaluación heurística.
@@ -128,3 +129,12 @@ La carpeta `pruebas/` contiene las pruebas de aceptación y la auditoría de acc
 - `resultados_r1.json`, `resultados_r2.json` y `resultados_r3.json`: resultados de la primera ronda (33 de 60 casos cumplen), de la segunda, después de las correcciones (60 de 60), y de la tercera, después de las mejoras de la validación (60 de 60).
 - `axe_resultados.json`: resultado de la auditoría de accesibilidad.
 - `foto_2mb.jpg` y `documento.pdf`: archivos de prueba para la carga de fotos.
+### Cómo ejecutarlas
+
+Los scripts no necesitan instalar paquetes, pero sí:
+
+- Node.js 22 o superior, que ya incluye `fetch` y `WebSocket`.
+- Windows con Microsoft Edge en `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. Esa ruta está fija en ambos scripts; en otro sistema hay que cambiar la constante `EDGE`.
+- Conexión a internet, porque la auditoría carga axe-core 4.10.2 desde cdnjs.
+
+Por defecto prueban la versión publicada. Para probar otra dirección, por ejemplo un servidor local, define la variable `BASE` (en PowerShell: `$env:BASE="http://localhost:8000/"`). Cada ejecución de `pruebas_aceptacion.mjs` guarda las capturas en `pruebas/evidencias_<ronda>/`.
