@@ -54,6 +54,30 @@ img/                Ícono del sitio
 
 También quedaron implementadas, fuera del conteo de las 30 HU core, la búsqueda de calles (HU-10), la descripción breve del reporte (HU-21) y la nota de relevo (HU-47).
 
+## Historias pendientes
+
+El Product Backlog del TB1 tiene 48 historias priorizadas con MoSCoW (172 Story Points). La landing implementa 33: las 26 *Must have*, que completan el ciclo del aviso (consultar, reportar, confirmar, gestionar, cerrar y relevar el turno), y 7 *Should have* (HU-08, HU-10, HU-16, HU-21, HU-25, HU-26 y HU-47). Las 15 restantes (55 SP) quedan para una versión posterior:
+
+| Prioridad | ID | Historia | Épica | SP |
+|---|---|---|---|---|
+| Should have | HU-03 | Registrarme con mi correo institucional | EP01 Descubrimiento y acceso | 3 |
+| Should have | HU-04 | Iniciar sesión | EP01 Descubrimiento y acceso | 2 |
+| Should have | HU-27 | Ver el tiempo adicional del desvío | EP05 Rutas y desvíos | 3 |
+| Should have | HU-29 | Activar alertas de mi zona | EP06 Alertas | 5 |
+| Should have | HU-30 | Elegir el horario de las alertas | EP06 Alertas | 3 |
+| Should have | HU-32 | Revisar mis alertas recientes | EP06 Alertas | 3 |
+| Should have | HU-38 | Ver los puntos críticos | EP08 Panel operativo | 8 |
+| Should have | HU-39 | Consultar el historial de un punto | EP08 Panel operativo | 5 |
+| Should have | HU-42 | Unir reportes duplicados | EP09 Gestión de incidencias | 5 |
+| Could have | HU-05 | Guardar mi ruta y horario habituales | EP01 Descubrimiento y acceso | 3 |
+| Could have | HU-28 | Preferir ciclovías en la ruta | EP05 Rutas y desvíos | 5 |
+| Could have | HU-31 | Elegir la severidad mínima de las alertas | EP06 Alertas | 2 |
+| Could have | HU-35 | Añadir información a un reporte pendiente | EP07 Seguimiento de mis reportes | 3 |
+| Could have | HU-40 | Ver los indicadores del turno | EP08 Panel operativo | 3 |
+| Could have | HU-48 | Consultar cómo reportar de forma segura | EP11 Ayuda | 2 |
+
+Las cuentas de usuario (HU-03, HU-04) y las alertas (HU-29 a HU-32) necesitan un servidor; la versión actual guarda los datos solo en el navegador. El resto amplía funciones que ya existen y no es necesario para probar el ciclo del aviso.
+
 ## Mejoras después de la validación
 
 La validación con usuarios y la evaluación heurística mostraron dos problemas de prioridad alta, que se corrigieron en el commit 07006ad:
