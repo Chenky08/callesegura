@@ -92,7 +92,7 @@ Cada integrante describe aquí su aporte al proyecto.
 - Diana Sotelo: (por completar)
 - Daniel García: (por completar)
 - Matheo Astudillo: estructura HTML y estilos responsive según la guía de estilos, detalle de incidencia (HU-13 a HU-16) y modo del personal operativo (HU-36 a HU-46). Publiqué la landing en GitHub Pages, apliqué las correcciones de las pruebas de aceptación y las mejoras de la validación, y participé en la evaluación heurística.
-- Jose Silva: (por completar)
+- Jose Silva: Estructuré la lógica modular en JavaScript (gestión de estado, manipulación del DOM, flujos de interacción y validaciones), analicé los requisitos funcionales/Gherkin y ejecuté pruebas automatizadas de aceptación y accesibilidad para verificar el cumplimiento de las especificaciones.  
 - Luis Fabian: (por completar)
 
 ## Pruebas
