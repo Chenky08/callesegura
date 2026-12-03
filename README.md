@@ -139,3 +139,4 @@ Los scripts no necesitan instalar paquetes, pero sí:
 - Conexión a internet, porque la auditoría carga axe-core 4.10.2 desde cdnjs.
 
 Por defecto prueban la versión publicada. Para probar otra dirección, por ejemplo un servidor local, define la variable `BASE` (en PowerShell: `$env:BASE="http://localhost:8000/"`). Cada ejecución de `pruebas_aceptacion.mjs` guarda las capturas en `pruebas/evidencias_<ronda>/`.
+- Actualización 2
