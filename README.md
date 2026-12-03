@@ -134,6 +134,7 @@ La carpeta `pruebas/` contiene las pruebas de aceptación y la auditoría de acc
 Los scripts no necesitan instalar paquetes, pero sí:
 
 - Node.js 22 o superior, que ya incluye `fetch` y `WebSocket`.
+- Actualización LF
 - Windows con Microsoft Edge en `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. Esa ruta está fija en ambos scripts; en otro sistema hay que cambiar la constante `EDGE`.
 - Conexión a internet, porque la auditoría carga axe-core 4.10.2 desde cdnjs.
 
