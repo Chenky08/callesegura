@@ -118,7 +118,7 @@ Cada integrante describe aquí su aporte al proyecto.
 - Daniel García: Analicé los requerimientos a partir de los hallazgos de las entrevistas y participé en la redacción de las historias de usuario con sus criterios de aceptación y escenarios Gherkin. Prioricé el Product Backlog y ayudé a seleccionar las 30 HU núcleo de la landing a partir del ciclo del aviso (consultar, reportar, confirmar, gestionar y cerrar una incidencia). Mantuve la trazabilidad entre oportunidades, historias de usuario y pantallas, y verifiqué que cada sección de la landing correspondiera a las HU de la tabla de este README.
 - Matheo Astudillo: estructura HTML y estilos responsive según la guía de estilos, detalle de incidencia (HU-13 a HU-16) y modo del personal operativo (HU-36 a HU-46). Publiqué la landing en GitHub Pages, apliqué las correcciones de las pruebas de aceptación y las mejoras de la validación, y participé en la evaluación heurística.
 - Jose Silva: Estructuré la lógica modular en JavaScript (gestión de estado, manipulación del DOM, flujos de interacción y validaciones), analicé los requisitos funcionales/Gherkin y ejecuté pruebas automatizadas de aceptación y accesibilidad para verificar el cumplimiento de las especificaciones.  
-- Luis Fabian: (por completar)
+- Luis Fabian: Me encargué de la calidad y usabilidad de la landing. Ejecuté las rondas de pruebas de aceptación (60 casos, dos por cada HU) en escritorio y celular, revisé la accesibilidad con axe-core y coordiné la evaluación heurística con las diez heurísticas de Nielsen, registrando los problemas encontrados y su severidad para corregirlos.
 
 ## Pruebas
 
@@ -134,9 +134,7 @@ La carpeta `pruebas/` contiene las pruebas de aceptación y la auditoría de acc
 Los scripts no necesitan instalar paquetes, pero sí:
 
 - Node.js 22 o superior, que ya incluye `fetch` y `WebSocket`.
-- Actualización LF
 - Windows con Microsoft Edge en `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`. Esa ruta está fija en ambos scripts; en otro sistema hay que cambiar la constante `EDGE`.
 - Conexión a internet, porque la auditoría carga axe-core 4.10.2 desde cdnjs.
 
 Por defecto prueban la versión publicada. Para probar otra dirección, por ejemplo un servidor local, define la variable `BASE` (en PowerShell: `$env:BASE="http://localhost:8000/"`). Cada ejecución de `pruebas_aceptacion.mjs` guarda las capturas en `pruebas/evidencias_<ronda>/`.
-- Actualización 2
